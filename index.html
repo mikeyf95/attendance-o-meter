@@ -1,0 +1,1302 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Attendance-O-Meter</title>
+<meta name="description" content="Track your office attendance against the three-days-a-week target.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='5' y1='0' x2='27' y2='0'%3E%3Cstop offset='0' stop-color='%237A55D6'/%3E%3Cstop offset='.22' stop-color='%239478E2'/%3E%3Cstop offset='.5' stop-color='%23F5C93A'/%3E%3Cstop offset='.78' stop-color='%235FC5EE'/%3E%3Cstop offset='1' stop-color='%233DB8EA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='%2313202B'/%3E%3Cpath d='M5.5 21.5 A10.5 10.5 0 0 1 26.5 21.5' fill='none' stroke='url%28%23g%29' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M16 21.5 L19.17 13.50' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='21.5' r='2.6' fill='%23FFFFFF'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEd0lEQVR4nMRXbUxbVRh+zr0XWigrhZaNr5UmEqc0uE1AUMYMmaabGjOzJTgT0ZhlJsb90O2PGgyJWUxmjHFZFn+oMU7dD2c0aiImmkzxYzCiczjoBoN2fJZBKQxKO9p7Ped+QXfpxszWPn/Oe8/H+zznfd/7tlfAMthcLhuH7FcAUkeATXRqLW4PJiTgLCCdFhF+L+TzhbQFohl5ZRU7OOBDEFKMOwlJGhWBvdP+nh90Afkut4cabUghREl6jIkguc7KPIHEz9ObFyGVoJFYjKOS47nYcyknZ6CpFgSpWWAFh7SB1FEBSKMA1AkEpAxpAuMWbvEMBJ5HRVk+ShwSih1RiDwwNG3G8BTQd3EK8bh4a/5Wu7GsoByeqlpsqbSi0D6BPOsIcnNGEDMRjEnrMY71uLxQiPbOKZxu+wPBwUur8ntTATnmfGzfvA+1Gypho6RZmcO0gAl9iyB3EYkacjOhz5nmTFQ01MDesAvn2rvQ+8UxXJsJ3tA/d6NFZ34l9jUeg7t067KeKbMqpgRFjH6CiVHEldR7UHvoE9gqqvG/BLiLHkHTA4dgyrAo5JI2LNGRZRFwFtagylkFjk0SZV+m1Qb3wXfhqN+RjGblFBRb3di24SXVOafeVB5ksum5CC6Nz2IsOIc49VBWkYWnaj3yWe9sN0aCSiRYKNg5V/NBLEyMYr7vn5sLEDgTPHcfAJFvTOSbaDmfDc/hyHdfo3twKOFM62sb5VEURQyMjQDmclm8li3CC3DubYH3jT2QYosJZw0p2FS0E1kZVvnKkp5TCd3+TrQcf8dALggC9uzeKdttP5/Ckf1vYqirQ68FoqYjw+aAY/sz19MlCuAIj/vWPQEt20QVEZjx4bNfjiIcXTA4eNyzDfb8PNk+fuIkIvNh/Pr+Ycxe7ldrZKl27I82gQhCcgHO3PuRwZuV8Kk3F8UYTv75Nh3jWAnNT++Wx/GJK/jpVLtsS/E4zh5tlUe9dqjBmbKQc29NcgHl9i3ySFTpLIz9gTOYvDq0InlpSRG21is/JZ+e+FIVrmBu1I+p7g41AkRfs1Y3JhdQYLlLtSS9BoaDvQZiJvD1A/vx24/fqAUqyeG/HqEL5/Qa0NpIluue5ALMQo5GAa0GhoI9BsdNu57Eqy+/iByLRRf0cMODhn0zff8uRUAjtFiTCxA4szxqNbAYi2A81G9wXL1546rmZgdo9GjtaK8yA2/OTi4gFBnWb8SkD07+Rf+7GYvP5zfWxMX+AcOcSN/5+eGBhBqIjvkS9vDZtrWtuuJoAFbTOphp+w3Me3HG/xWuRiYNjs/3XsBDtTUoLVb+yXV0/Y2Wtw7TiMUMeyO0A2Y6ikCy1yA86MXEtx9hcXJMXyd2l1tCGsFSEED6EOCUL5b0gHFzJI0CGDcXR/wDqiSEFINxMm4u5PP6iCS+gBRDhPQ84+bZw8LMpNecW9BJQ9JIm8Aa3EkoH6dNIX/P9+yR1+YjM1f6TXmWjwkyrtHsRKkYJsSC2wP2ef47Zf9cJOFnQ37ao1X8BwAA//8W9G6DAAAABklEQVQDAMjFv0JpcGvnAAAAAElFTkSuQmCC">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#EDF1F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D141A" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Attendance">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="robots" content="noindex, nofollow">
+<style>
+@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(fonts/bricolage-grotesque.woff2) format('woff2'); }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(fonts/manrope.woff2) format('woff2'); }
+/* Layout: phone = one column, check-in first; from 880px two columns — check-in, week and starting figures on the left, speedometer and trend on the right */
+:root {
+  --bg: #EDF1F4;
+  --surface: #FFFFFF;
+  --soft: #F4F6F8;
+  --ink: #13202B;
+  --muted: #5A6670;
+  --line: #DCE2E7;
+  --tick-minor: #B4BDC5;
+  --blue: #33B5E8;
+  --blue-ink: #0A6E96;
+  --blue-tint: #E3F4FB;
+  --yellow: #F4C21B;
+  --yellow-ink: #8A6400;
+  --yellow-tint: #FDF3CF;
+  --purple: #7046D1;
+  --purple-ink: #5A30B8;
+  --purple-tint: #ECE5F8;
+  --home: #C3CCD4;
+  --home-tint: #EEF1F4;
+  --off-tint: #F2EFF7;
+  --dial-1: #7A55D6;
+  --dial-2: #8E70DD;
+  --dial-3: #F5C93A;
+  --dial-4: #5FC5EE;
+  --dial-5: #3DB8EA;
+  --danger: #B3261E;
+  --focus: #0A6E96;
+  --on-blue: #0E1A23;
+  --font-display: 'Bricolage Grotesque', 'Manrope', system-ui, sans-serif;
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --radius: 20px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D141A; --surface: #162029; --soft: #1C2731; --ink: #E7EDF1; --muted: #9BA9B4; --line: #293641; --tick-minor: #4A5864;
+    --blue: #3DBBEB; --blue-ink: #86D5F5; --blue-tint: #10303E;
+    --yellow: #F5C93A; --yellow-ink: #F3D46E; --yellow-tint: #352C0E;
+    --purple: #9677E8; --purple-ink: #C3B0F6; --purple-tint: #261E3B;
+    --home: #4A5A67; --home-tint: #1E2933; --off-tint: #231F2E;
+    --dial-1: #8462DE; --dial-2: #9B80E4; --dial-3: #F5C93A; --dial-4: #66CAF0; --dial-5: #45BDEC;
+    --danger: #F2B8B5; --focus: #86D5F5;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D141A; --surface: #162029; --soft: #1C2731; --ink: #E7EDF1; --muted: #9BA9B4; --line: #293641; --tick-minor: #4A5864;
+  --blue: #3DBBEB; --blue-ink: #86D5F5; --blue-tint: #10303E;
+  --yellow: #F5C93A; --yellow-ink: #F3D46E; --yellow-tint: #352C0E;
+  --purple: #9677E8; --purple-ink: #C3B0F6; --purple-tint: #261E3B;
+  --home: #4A5A67; --home-tint: #1E2933; --off-tint: #231F2E;
+  --dial-1: #8462DE; --dial-2: #9B80E4; --dial-3: #F5C93A; --dial-4: #66CAF0; --dial-5: #45BDEC;
+  --danger: #F2B8B5; --focus: #86D5F5;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.wrap { max-width: 1440px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); padding-block: calc(24px + env(safe-area-inset-top, 0px)) calc(48px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 20px; }
+
+/* Header */
+.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 20px; }
+.top h1 { font-family: var(--font-display); font-size: clamp(30px, 5vw, 40px); font-weight: 800; letter-spacing: -0.025em; line-height: 1; margin: 0; text-wrap: balance; }
+.rules { margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.rule { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-weight: 700; }
+.rule::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--blue); }
+.rule-yellow::before { background: var(--yellow); }
+.rule-purple::before { background: var(--purple); }
+.top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.btn-install { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px 0 13px; border: 0; border-radius: 999px; background: var(--ink); color: var(--surface); font-size: 13px; font-weight: 800; cursor: pointer; }
+.btn-install svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.btn-install:hover { opacity: 0.9; }
+.sync { margin: 0; display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--muted); padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.sync .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+.sync[data-mode="error"] .dot { background: var(--danger); }
+
+/* Grid */
+.grid { display: flex; flex-direction: column; gap: 16px; }
+.col { display: contents; }
+.checkin { order: 1; }
+.score { order: 2; }
+.fy { order: 3; }
+.week { order: 4; }
+.trend { order: 5; }
+.setup { order: 6; }
+.needs-setup .setup { order: 0; }
+@media (min-width: 880px) {
+  .grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "a b" "a c"; align-items: start; gap: 20px; }
+  .col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .col-a { grid-area: a; }
+  .col-b { grid-area: b; }
+  .col-c { grid-area: c; }
+}
+@media (min-width: 1200px) {
+  .wrap { padding-block: calc(20px + env(safe-area-inset-top, 0px)) calc(32px + env(safe-area-inset-bottom, 0px)); }
+  .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "a b c"; align-items: stretch; }
+  /* Level bottoms: the middle card of each column takes up any spare height */
+  .col-a .week, .col-b .score, .col-c .trend { flex: 1 0 auto; }
+  .col-b .score { display: flex; flex-direction: column; }
+  .col-b .score .dial { flex: none; }
+  .col-b .score .buffer { margin-bottom: 20px; }
+  .col-b .score .stats { margin-top: auto; }
+}
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; min-width: 0; }
+@media (min-width: 560px) { .card { padding: 24px; } }
+.card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin-bottom: 14px; }
+h2 { margin: 0; font-size: 16px; font-weight: 800; line-height: 1.3; }
+h3 { margin: 0; font-size: 14px; font-weight: 800; }
+.eyebrow { margin: 0 0 4px; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.pill { font-size: 12px; font-weight: 700; color: var(--muted); padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; }
+.hint { margin: 10px 0 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.small { margin: 0; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+/* Check-in */
+.ci-title { font-family: var(--font-display); font-size: clamp(24px, 4vw, 28px); font-weight: 800; letter-spacing: -0.015em; line-height: 1.1; text-wrap: balance; }
+.day-nav { display: flex; align-items: center; gap: 8px; margin: 16px 0; }
+.icon-btn { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
+.icon-btn:hover:not(:disabled) { background: var(--soft); }
+.icon-btn:disabled { opacity: 0.35; cursor: default; }
+.icon-btn svg { width: 20px; height: 20px; }
+.icon-btn svg, .choice svg, .tick svg, .chev { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.day-field { flex: 1; min-width: 0; }
+.day-input { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); font-weight: 700; }
+.day-input:disabled { opacity: 0.5; }
+.choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.choice { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-height: 116px; padding: 14px 12px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--surface); text-align: left; cursor: pointer; transition: background-color 0.15s, border-color 0.15s, transform 0.1s; }
+.choice:hover:not(:disabled) { border-color: var(--muted); }
+.choice:active:not(:disabled) { transform: scale(0.98); }
+.choice:disabled { opacity: 0.45; cursor: default; }
+.choice .c-icon { width: 28px; height: 28px; color: var(--muted); }
+.choice[data-status="office"] .c-icon { color: var(--blue-ink); }
+.c-label { font-size: 16px; font-weight: 800; line-height: 1.2; }
+.c-sub { font-size: 12px; font-weight: 600; line-height: 1.3; color: var(--muted); }
+.choice[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.choice[data-status="office"][aria-pressed="true"] { background: var(--blue-tint); }
+.choice[data-status="home"][aria-pressed="true"] { background: var(--home-tint); }
+.choice[data-status="off"][aria-pressed="true"] { background: var(--off-tint); }
+.tick { position: absolute; top: 10px; right: 10px; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--surface); display: none; place-items: center; }
+.tick svg { width: 13px; height: 13px; stroke-width: 3; }
+.choice[aria-pressed="true"] .tick { display: grid; }
+.reasons { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.reasons-label { font-size: 13px; font-weight: 700; color: var(--muted); margin-right: 2px; }
+.reason { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); font-size: 14px; font-weight: 700; cursor: pointer; }
+.reason:hover { border-color: var(--muted); }
+.reason[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.ci-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-top: 14px; }
+.ci-status { margin: 0; font-size: 14px; font-weight: 600; color: var(--muted); min-height: 21px; }
+.link-btn { min-height: 44px; padding: 0; border: 0; background: none; color: var(--muted); font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.link-btn:hover { color: var(--ink); }
+
+/* Score */
+.score, .predict { --z: var(--tick-minor); --z-ink: var(--muted); --z-tint: var(--soft); }
+[data-zone="blue"] { --z: var(--blue); --z-ink: var(--blue-ink); --z-tint: var(--blue-tint); }
+[data-zone="yellow"] { --z: var(--yellow); --z-ink: var(--yellow-ink); --z-tint: var(--yellow-tint); }
+[data-zone="purple"] { --z: var(--purple); --z-ink: var(--purple-ink); --z-tint: var(--purple-tint); }
+.dial { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; overflow: visible; }
+.dial-arc { fill: none; stroke: url(#dialFade); stroke-width: 18; stroke-linecap: round; stroke-opacity: 0.9; }
+.tk-minor { fill: none; stroke: var(--tick-minor); stroke-width: 1.5; stroke-linecap: round; }
+.tk-major { fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
+.tk-cut { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.dl { fill: var(--muted); font-family: var(--font-body); font-size: 12px; font-weight: 600; }
+.dl-cut { fill: var(--ink); font-size: 13px; font-weight: 800; }
+.needle { fill: var(--ink); transform-origin: 180px 184px; transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.pivot { fill: var(--ink); }
+.pivot-in { fill: var(--surface); }
+.readout { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 6px; text-align: center; }
+.big { margin: 0; font-family: var(--font-display); font-size: clamp(60px, 11vw, 80px); font-weight: 800; line-height: 0.9; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.big .pct-sign { font-size: 0.5em; letter-spacing: -0.01em; }
+.avail { margin: 0; font-size: 14px; font-weight: 600; color: var(--muted); }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--z-tint); color: var(--z-ink); }
+.chip .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--z); }
+.buffer { display: flex; align-items: center; gap: 18px; margin-top: 20px; padding: 18px 20px; border-radius: 16px; background: var(--z-tint); }
+.buf-num { flex: none; margin: 0; min-width: 52px; text-align: center; font-family: var(--font-display); font-size: 60px; font-weight: 800; line-height: 0.9; color: var(--z-ink); font-variant-numeric: tabular-nums; }
+.buf-text { min-width: 0; }
+.buf-head { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.25; }
+.buf-sub { margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+.stat-n { margin: 0; font-family: var(--font-display); font-size: 24px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat-l { margin: 2px 0 0; font-size: 12px; font-weight: 600; color: var(--muted); }
+
+/* Week */
+.week-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.wk { display: flex; flex-direction: column; align-items: center; gap: 5px; min-height: 104px; padding: 10px 4px; border-radius: 14px; border: 1.5px solid transparent; background: var(--soft); cursor: pointer; }
+button.wk:hover:not(:disabled) { border-color: var(--line); }
+.wk:disabled { cursor: default; }
+.wk[aria-pressed="true"] { border-color: var(--ink); background: var(--surface); }
+.wk-day { font-size: 12px; font-weight: 700; color: var(--muted); }
+.wk-date { font-family: var(--font-display); font-size: 20px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.wk-mark { width: 22px; height: 22px; border-radius: 6px; border: 1.5px dashed var(--tick-minor); }
+.wk[data-s="office"] .wk-mark { background: var(--blue); border: 0; }
+.wk[data-s="home"] .wk-mark { background: var(--home); border: 0; }
+.wk[data-s="off"] .wk-mark { border: 1.5px solid var(--muted); }
+.wk[data-s="future"] .wk-mark { border-color: var(--line); }
+.wk[data-s="bank"] .wk-mark, .wk[data-s="included"] .wk-mark { border: 0; height: 3px; width: 16px; margin-block: 9.5px; background: var(--tick-minor); border-radius: 2px; }
+.wk-label { font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.2; text-align: center; }
+.wk[data-s="office"] .wk-label { color: var(--blue-ink); }
+.wk-progress { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+div.wk { cursor: default; }
+.wk-io { display: flex; flex-direction: column; gap: 4px; width: 100%; padding-inline: 4px; margin-top: 2px; }
+.io { display: grid; place-items: center; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; }
+.io svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.io:hover { border-color: var(--muted); color: var(--ink); }
+.io[data-v="office"][aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: var(--on-blue); }
+.io[data-v="home"][aria-pressed="true"] { background: var(--home); border-color: var(--home); color: var(--ink); }
+.wk-off { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 12px; }
+.wk-off-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+.wk-off-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.off-chip { min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 12px; font-weight: 700; cursor: pointer; }
+.off-chip:hover { border-color: var(--muted); }
+.off-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.wk[data-s="plan-office"] .wk-mark { border: 2px solid var(--blue); background: var(--blue-tint); }
+.wk[data-s="plan-office"] .wk-label { color: var(--blue-ink); }
+.wk[data-s="plan-off"] .wk-mark { border: 1.5px solid var(--muted); }
+.pip.plan { border-color: var(--blue); background: var(--blue-tint); }
+.predict { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: var(--z-tint); }
+.pr-label { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.pr-num { margin: 4px 0 0; font-family: var(--font-display); font-size: 34px; font-weight: 800; line-height: 1; color: var(--z-ink); font-variant-numeric: tabular-nums; }
+.pr-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.predict .chip { background: var(--surface); }
+.pr-delta { margin: 0; font-size: 13px; font-weight: 700; color: var(--muted); }
+.pips { display: flex; gap: 6px; }
+.pip { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--tick-minor); }
+.pip.on { background: var(--blue); border-color: var(--blue); }
+.wk-text { margin: 0; font-size: 14px; font-weight: 700; }
+
+/* Rest of the year */
+.fy-main { display: flex; align-items: center; gap: 18px; }
+.fy-num { flex: none; margin: 0; min-width: 72px; text-align: center; font-family: var(--font-display); font-size: 60px; font-weight: 800; line-height: 0.9; letter-spacing: -0.03em; color: var(--blue-ink); font-variant-numeric: tabular-nums; }
+.fy-text { min-width: 0; }
+.fy-head { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.25; }
+.fy-sub { margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.fy-week { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 18px; }
+.fy-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.fy-bar { position: relative; width: 100%; height: 14px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); overflow: hidden; }
+.fy-fill { position: absolute; top: 0; bottom: 0; left: 0; background: var(--blue); }
+.fy-d { font-size: 11px; font-weight: 700; color: var(--muted); }
+.fy-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.fy-leave { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; }
+.fy-leave label { font-size: 13px; font-weight: 700; }
+.fy-leave input { width: 88px; height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); font-weight: 700; font-variant-numeric: tabular-nums; }
+.fy-leave input:disabled { opacity: 0.5; }
+
+/* Trend */
+.trend-svg { display: block; width: 100%; height: auto; }
+.band-blue { fill: var(--blue-tint); }
+.band-yellow { fill: var(--yellow-tint); }
+.band-purple { fill: var(--purple-tint); }
+.cut-line { stroke: var(--ink); stroke-opacity: 0.3; stroke-dasharray: 3 4; }
+.ax { fill: var(--muted); font-family: var(--font-body); font-size: 11px; font-weight: 600; }
+.ax-strong { fill: var(--ink); font-weight: 800; }
+.zl { font-family: var(--font-body); font-size: 11px; font-weight: 800; }
+.zl-blue { fill: var(--blue-ink); }
+.zl-yellow { fill: var(--yellow-ink); }
+.zl-purple { fill: var(--purple-ink); }
+.t-line { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.t-guide { stroke: var(--ink); stroke-opacity: 0.35; stroke-dasharray: 2 5; }
+.t-pt { stroke: var(--ink); stroke-width: 1.5; }
+.t-pt-blue { fill: var(--blue); }
+.t-pt-yellow { fill: var(--yellow); }
+.t-pt-purple { fill: var(--purple); }
+.t-end { fill: var(--ink); font-family: var(--font-body); font-size: 12px; font-weight: 800; }
+
+/* Setup */
+details.setup > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; cursor: pointer; }
+details.setup > summary::-webkit-details-marker { display: none; }
+.sum-text { display: flex; flex-direction: column; min-width: 0; }
+.sum-title { font-size: 16px; font-weight: 800; }
+.sum-sub { font-size: 13px; font-weight: 600; color: var(--muted); }
+.chev { flex: none; width: 22px; height: 22px; color: var(--muted); transition: transform 0.2s; }
+details[open] .chev { transform: rotate(180deg); }
+.needs-setup .setup { border: 2px solid var(--blue); }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-top: 16px; }
+.field { display: flex; flex-direction: column; }
+.field label { flex: 1 0 auto; display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; line-height: 1.3; }
+.field input { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); font-weight: 700; font-variant-numeric: tabular-nums; }
+.check { margin: 12px 0 0; min-height: 20px; font-size: 13px; font-weight: 700; color: var(--blue-ink); }
+.form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 16px; }
+.btn-primary { height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--ink); color: var(--surface); font-weight: 800; cursor: pointer; }
+.btn-primary:hover { opacity: 0.9; }
+.form-msg { margin: 0; font-size: 13px; font-weight: 600; color: var(--muted); }
+.form-msg.err { color: var(--danger); }
+.section { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.btn-danger, .btn-ghost { display: inline-flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; }
+.btn-danger { border: 0; background: var(--danger); color: var(--surface); }
+.btn-ghost { border: 1px solid var(--line); background: var(--surface); }
+.btn-ghost:hover { background: var(--soft); }
+.btn-ghost:disabled { opacity: 0.45; cursor: default; }
+#importFile:focus-visible + .btn-ghost { outline: 3px solid var(--focus); outline-offset: 2px; }
+.confirm { margin-top: 4px; }
+.confirm p { margin: 0 0 10px; font-size: 14px; font-weight: 600; }
+
+.foot { margin: 0; font-size: 13px; color: var(--muted); text-align: center; text-wrap: balance; }
+
+@media (max-width: 380px) {
+  .choice { padding: 12px 10px; min-height: 108px; }
+  .c-sub { display: none; }
+  .stat-n { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .needle, .choice, .chev { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Attendance-O-Meter</h1>
+      <p class="rules">Three days a week is 60%. <span class="rule">Blue 60%+</span><span class="rule rule-yellow">Yellow 40–59%</span><span class="rule rule-purple">Purple under 40%</span></p>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="btn-install" id="installBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>Install app</button>
+      <p class="sync" id="sync" data-mode="local"><span class="dot" aria-hidden="true"></span><span id="syncText">Saved on this device</span></p>
+    </div>
+  </header>
+
+  <main class="grid">
+    <div class="col col-a">
+      <section class="card checkin" id="checkin" aria-labelledby="ciTitle">
+        <p class="eyebrow" id="ciEyebrow">Check in</p>
+        <h2 class="ci-title" id="ciTitle">Loading your check-ins…</h2>
+        <div class="day-nav">
+          <button type="button" class="icon-btn" id="prevDay" aria-label="Previous working day" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+          <label class="day-field" for="dayInput"><span class="sr-only">Day to log</span><input type="date" id="dayInput" class="day-input" disabled></label>
+          <button type="button" class="icon-btn" id="nextDay" aria-label="Next working day" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+        </div>
+        <div class="choices" id="choices" role="group" aria-label="Where you worked">
+          <button type="button" class="choice" data-status="office" aria-pressed="false" disabled>
+            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg></span>
+            <svg class="c-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"></path><path d="M15 9h4a1 1 0 0 1 1 1v11"></path><path d="M3 21h18"></path><path d="M8 8h3M8 12h3M8 16h3"></path></svg>
+            <span class="c-label">Office</span>
+            <span class="c-sub">In the office</span>
+          </button>
+          <button type="button" class="choice" data-status="home" aria-pressed="false" disabled>
+            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg></span>
+            <svg class="c-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>
+            <span class="c-label">Home</span>
+            <span class="c-sub">Working from home</span>
+          </button>
+          <button type="button" class="choice" data-status="off" aria-pressed="false" disabled>
+            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg></span>
+            <svg class="c-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path><path d="M10 14l4 4M14 14l-4 4"></path></svg>
+            <span class="c-label">Not working</span>
+            <span class="c-sub">Leave, sick or other</span>
+          </button>
+        </div>
+        <div class="reasons" id="reasons" role="group" aria-label="Why you weren’t working" hidden>
+          <span class="reasons-label">Reason</span>
+          <button type="button" class="reason" data-reason="leave" aria-pressed="false">Annual leave</button>
+          <button type="button" class="reason" data-reason="sick" aria-pressed="false">Sick</button>
+          <button type="button" class="reason" data-reason="other" aria-pressed="false">Other</button>
+        </div>
+        <div class="ci-foot">
+          <p class="ci-status" id="ciStatus" aria-live="polite"></p>
+          <button type="button" class="link-btn" id="clearDay" hidden>Clear this day</button>
+        </div>
+      </section>
+
+      <section class="card week" aria-labelledby="wkTitle">
+        <div class="card-head"><h2 id="wkTitle">This week</h2><p class="small" id="wkRange"></p></div>
+        <div class="week-strip" id="weekStrip"></div>
+        <div class="wk-off" id="wkOff" hidden><span class="wk-off-label">Day off booked?</span><span class="wk-off-chips" id="wkOffChips"></span></div>
+        <div class="wk-progress"><div class="pips" id="pips" aria-hidden="true"></div><p class="wk-text" id="wkText"></p></div>
+        <div class="predict" id="predict" data-zone="none" aria-live="polite" hidden>
+          <div><p class="pr-label">Predicted by Friday</p><p class="pr-num" id="prNum">—</p></div>
+          <div class="pr-side"><span class="chip"><span class="dot" aria-hidden="true"></span><span id="prZone"></span></span><p class="pr-delta" id="prDelta"></p></div>
+        </div>
+        <p class="hint" id="wkHint" hidden></p>
+      </section>
+
+      <details class="card setup" id="setup">
+        <summary>
+          <span class="sum-text"><span class="sum-title">Your starting figures</span><span class="sum-sub" id="setupSub">Three numbers from your attendance dashboard and you’re set</span></span>
+          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+        </summary>
+        <p class="hint">Copy these from the FY to date column of your office attendance dashboard. Check-ins count from the day after the date below.</p>
+        <form id="baselineForm" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="fAbs">Absence days</label><input id="fAbs" type="number" inputmode="numeric" min="0" step="1"></div>
+            <div class="field"><label for="fAvail">Available working days in period</label><input id="fAvail" type="number" inputmode="numeric" min="1" step="1"></div>
+            <div class="field"><label for="fOffice">Days in the office</label><input id="fOffice" type="number" inputmode="numeric" min="0" step="1"></div>
+            <div class="field"><label for="fAsOf">Figures run up to (usually yesterday)</label><input id="fAsOf" type="date"></div>
+          </div>
+          <p class="check" id="fCheck" aria-live="polite"></p>
+          <div class="form-foot"><button type="submit" class="btn-primary">Save figures</button><p class="form-msg" id="formMsg" aria-live="polite"></p></div>
+        </form>
+
+        <div class="section">
+          <h3>Backup</h3>
+          <p class="hint">Your check-ins are saved on this device. Download a backup now and then, or use one to move to another device. Restoring a backup replaces what’s saved here.</p>
+          <div class="btn-row">
+            <button type="button" class="btn-ghost" id="exportBtn">Download backup</button>
+            <input type="file" id="importFile" accept=".json,application/json" class="sr-only">
+            <label class="btn-ghost" for="importFile">Restore from backup</label>
+          </div>
+          <p class="form-msg" id="backupMsg" aria-live="polite" style="margin-top: 10px"></p>
+        </div>
+
+        <div class="section" id="resetSection">
+          <button type="button" class="link-btn" id="resetBtn">Clear all check-ins</button>
+          <div class="confirm" id="resetConfirm" hidden>
+            <p id="resetText">Clear every check-in? Your starting figures stay.</p>
+            <div class="btn-row"><button type="button" class="btn-danger" id="resetYes">Clear check-ins</button><button type="button" class="btn-ghost" id="resetNo">Keep them</button></div>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="col col-b">
+      <section class="card score" id="score" data-zone="none" aria-labelledby="scoreTitle">
+        <div class="card-head"><h2 id="scoreTitle">Your score</h2><span class="pill">FY to date</span></div>
+        <svg class="dial" id="dial" viewBox="0 0 360 212" role="img" aria-label="Speedometer with no score yet">
+          <defs>
+            <linearGradient id="dialFade" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="330" y2="0">
+              <stop offset="0" style="stop-color: var(--dial-1)"></stop>
+              <stop offset="0.2" style="stop-color: var(--dial-2)"></stop>
+              <stop offset="0.5" style="stop-color: var(--dial-3)"></stop>
+              <stop offset="0.8" style="stop-color: var(--dial-4)"></stop>
+              <stop offset="1" style="stop-color: var(--dial-5)"></stop>
+            </linearGradient>
+          </defs>
+          <path class="dial-arc" d="M 30 184 A 150 150 0 0 1 330 184"></path>
+          <path class="tk-minor" id="tkMinor" d="M0 0"></path>
+          <path class="tk-major" id="tkMajor" d="M0 0"></path>
+          <path class="tk-cut" id="tkCut" d="M0 0"></path>
+          <text class="dl" x="32.8" y="77" text-anchor="middle" dominant-baseline="central">20</text>
+          <text class="dl dl-cut" x="123.8" y="10.9" text-anchor="middle" dominant-baseline="central">40%</text>
+          <text class="dl dl-cut" x="236.2" y="10.9" text-anchor="middle" dominant-baseline="central">60%</text>
+          <text class="dl" x="327.2" y="77" text-anchor="middle" dominant-baseline="central">80</text>
+          <text class="dl" x="30" y="206" text-anchor="middle">0</text>
+          <text class="dl" x="330" y="206" text-anchor="middle">100</text>
+          <polygon class="needle" id="needle" points="54,184 180,178 200,184 180,190"></polygon>
+          <circle class="pivot" cx="180" cy="184" r="12"></circle>
+          <circle class="pivot-in" cx="180" cy="184" r="4"></circle>
+        </svg>
+        <div class="readout">
+          <p class="big"><span id="pctNum">—</span><span class="pct-sign">%</span></p>
+          <p class="avail" id="availLine">Loading your figures…</p>
+          <span class="chip" id="zoneChip" hidden><span class="dot" aria-hidden="true"></span><span id="zoneLabel"></span></span>
+        </div>
+        <div class="buffer" id="buffer" hidden>
+          <p class="buf-num" id="bufNum"></p>
+          <div class="buf-text"><p class="buf-head" id="bufHead"></p><p class="buf-sub" id="bufSub"></p></div>
+        </div>
+        <div class="stats">
+          <div><p class="stat-n" id="sOffice">—</p><p class="stat-l">Office</p></div>
+          <div><p class="stat-n" id="sHome">—</p><p class="stat-l">Home</p></div>
+          <div><p class="stat-n" id="sAbs">—</p><p class="stat-l">Absence</p></div>
+          <div><p class="stat-n" id="sAvail">—</p><p class="stat-l">Available</p></div>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="col col-c">
+      <section class="card fy" aria-labelledby="fyTitle">
+        <div class="card-head"><h2 id="fyTitle">Rest of the year</h2><span class="pill" id="fyEnd">Ends 30 Apr</span></div>
+        <div class="fy-main">
+          <p class="fy-num" id="fyNum">—</p>
+          <div class="fy-text"><p class="fy-head" id="fyHead">office days a week</p><p class="fy-sub" id="fySub"></p></div>
+        </div>
+        <div class="fy-week" id="fyWeek" aria-hidden="true"></div>
+        <div class="fy-stats">
+          <div><p class="stat-n" id="fyLeft">—</p><p class="stat-l">Working days left</p></div>
+          <div><p class="stat-n" id="fyNeed">—</p><p class="stat-l">Office days needed</p></div>
+          <div><p class="stat-n" id="fySpare">—</p><p class="stat-l">Home days to play with</p></div>
+        </div>
+        <div class="fy-leave">
+          <label for="fPlanned" id="fPlannedLabel">Days off still to take before 30 April</label>
+          <input id="fPlanned" type="number" inputmode="numeric" min="0" step="1" value="0">
+        </div>
+        <p class="hint">Annual leave you’ve booked or plan to take. Lower it as you use it.</p>
+      </section>
+
+      <section class="card trend" aria-labelledby="trendTitle">
+        <div class="card-head"><h2 id="trendTitle">How you got here</h2><p class="small" id="trendSub"></p></div>
+        <svg class="trend-svg" id="trendSvg" viewBox="0 0 520 220" role="img" aria-label="Running attendance since your starting figures"></svg>
+        <p class="hint" id="trendNote"></p>
+      </section>
+    </div>
+  </main>
+
+  <p class="foot">Saved on this device and private to you. Weekends and England and Wales bank holidays are skipped.</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var BANK_HOLIDAYS = {
+    "2026-01-01": 1, "2026-04-03": 1, "2026-04-06": 1, "2026-05-04": 1, "2026-05-25": 1,
+    "2026-08-31": 1, "2026-12-25": 1, "2026-12-28": 1,
+    "2027-01-01": 1, "2027-03-26": 1, "2027-03-29": 1, "2027-05-03": 1, "2027-05-31": 1,
+    "2027-08-30": 1, "2027-12-27": 1, "2027-12-28": 1
+  };
+  var REASONS = { leave: "Annual leave", sick: "Sick", other: "Other" };
+  var REASON_SHORT = { leave: "Leave", sick: "Sick", other: "Off" };
+  var ZONE_LABEL = { blue: "Blue · on target", yellow: "Yellow · below target", purple: "Purple · well below target" };
+  var STORE_KEY = "office-attendance-tracker:v1";
+  var ICON_OFFICE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"></path><path d="M15 9h4a1 1 0 0 1 1 1v11"></path><path d="M3 21h18"></path><path d="M8 8h3M8 12h3M8 16h3"></path></svg>';
+  var ICON_HOME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>';
+  var DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var MON_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  var state = { ready: false, canSave: true, baseline: null, days: {}, planned: 0, plans: {}, sel: null, pickingReason: false, formDirty: false, message: "" };
+
+  function $(id) { return document.getElementById(id); }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function keyOf(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function parseKey(k) { var p = k.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function today() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function todayKey() { return keyOf(today()); }
+  function isKey(k) { return typeof k === "string" && /^\d{4}-\d{2}-\d{2}$/.test(k) && keyOf(parseKey(k)) === k; }
+  function isWorkingDay(d) { var w = d.getDay(); return w !== 0 && w !== 6 && !BANK_HOLIDAYS[keyOf(d)]; }
+  function longDate(k) { var d = parseKey(k); return DAY_NAMES[d.getDay()] + " " + d.getDate() + " " + MONTHS[d.getMonth()]; }
+  function shortDate(k) { var d = parseKey(k); return d.getDate() + " " + MON_SHORT[d.getMonth()]; }
+  function shortDay(k) { var d = parseKey(k); return DAY_NAMES[d.getDay()].slice(0, 3) + " " + d.getDate() + " " + MON_SHORT[d.getMonth()]; }
+  function plural(n, one, many) { return n === 1 ? one : many; }
+  function toInt(v) {
+    if (v === "" || v === null || v === undefined) return null;
+    var n = Number(v);
+    return isFinite(n) && n >= 0 && Math.floor(n) === n ? n : null;
+  }
+  function labelFor(s) { return s === "office" ? "Office" : s === "home" ? "Home" : (REASONS[s] || ""); }
+
+  function cleanBaseline(b) {
+    if (!b || typeof b !== "object") return null;
+    var o = toInt(b.office), a = toInt(b.available), ab = toInt(b.absence);
+    if (a === null || a < 1 || o === null || o > a || !isKey(b.asOf)) return null;
+    return { office: o, available: a, absence: ab === null ? 0 : ab, asOf: b.asOf };
+  }
+  function cleanDays(d) {
+    var out = {};
+    if (!d || typeof d !== "object") return out;
+    Object.keys(d).forEach(function (k) {
+      var v = d[k];
+      if (isKey(k) && (v === "office" || v === "home" || REASONS[v])) out[k] = v;
+    });
+    return out;
+  }
+  function cleanPlans(p) {
+    var out = {}, cutoff = keyOf(addDays(today(), -14));
+    if (!p || typeof p !== "object") return out;
+    Object.keys(p).forEach(function (k) {
+      if (isKey(k) && k >= cutoff && (p[k] === "office" || p[k] === "off")) out[k] = p[k];
+    });
+    return out;
+  }
+  function snapshot() { return { v: 1, baseline: state.baseline, days: cleanDays(state.days), plannedOff: state.planned, plannedDays: cleanPlans(state.plans) }; }
+
+  // ---- Saving in this browser ----
+  function readStore() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (raw) {
+        var d = JSON.parse(raw);
+        state.baseline = cleanBaseline(d && d.baseline);
+        state.days = cleanDays(d && d.days);
+        state.planned = toInt(d && d.plannedOff) || 0;
+        state.plans = cleanPlans(d && d.plannedDays);
+      }
+      window.localStorage.setItem(STORE_KEY + ":probe", "1");
+      window.localStorage.removeItem(STORE_KEY + ":probe");
+      state.canSave = true;
+    } catch (e) {
+      state.canSave = false;
+    }
+  }
+  function writeStore() {
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(snapshot()));
+      state.canSave = true;
+      return true;
+    } catch (e) {
+      state.canSave = false;
+      state.message = "This browser isn’t letting the tracker save. Try Edge or Chrome.";
+      return false;
+    }
+  }
+
+  // ---- Which days can be logged ----
+  function canLog(k) {
+    var b = state.baseline;
+    if (!b || !isKey(k)) return false;
+    return k > b.asOf && k <= todayKey() && isWorkingDay(parseKey(k));
+  }
+  function latestLoggable() {
+    if (!state.baseline) return null;
+    var d = today();
+    for (var i = 0; i < 400; i++) {
+      var k = keyOf(d);
+      if (k <= state.baseline.asOf) return null;
+      if (isWorkingDay(d)) return k;
+      d = addDays(d, -1);
+    }
+    return null;
+  }
+  function stepFrom(k, dir) {
+    if (!k || !state.baseline) return null;
+    var d = parseKey(k);
+    for (var i = 0; i < 400; i++) {
+      d = addDays(d, dir);
+      var key = keyOf(d);
+      if (key <= state.baseline.asOf || key > todayKey()) return null;
+      if (canLog(key)) return key;
+    }
+    return null;
+  }
+  function ensureSel() { if (!state.sel || !canLog(state.sel)) state.sel = latestLoggable(); }
+  function lastWorkingDayBefore(d) {
+    var x = addDays(d, -1);
+    for (var i = 0; i < 30 && !isWorkingDay(x); i++) x = addDays(x, -1);
+    return keyOf(x);
+  }
+
+  // ---- Maths ----
+  function totals() {
+    var b = state.baseline, tk = todayKey();
+    var t = { office: b.office, home: b.available - b.office, absence: b.absence };
+    Object.keys(state.days).forEach(function (k) {
+      if (k <= b.asOf || k > tk) return;
+      var s = state.days[k];
+      if (s === "office") t.office++;
+      else if (s === "home") t.home++;
+      else if (REASONS[s]) t.absence++;
+    });
+    t.available = t.office + t.home;
+    return t;
+  }
+  function pctOf(o, a) { return a ? Math.round((o / a) * 1000) / 10 : 0; }
+  function zoneOf(pct) { return pct >= 60 ? "blue" : (pct >= 40 ? "yellow" : "purple"); }
+  function guidance(o, a, key) {
+    var toBlue = Math.max(0, Math.ceil((3 * a - 5 * o) / 2));
+    var toYellow = Math.max(0, Math.ceil((2 * a - 5 * o) / 3));
+    var blueBuffer = Math.max(0, Math.floor((5 * o - 3 * a) / 3));
+    var yellowBuffer = Math.max(0, Math.floor((5 * o - 2 * a) / 2));
+    if (key === "blue") {
+      return {
+        num: blueBuffer,
+        head: plural(blueBuffer, "home day in hand", "home days in hand"),
+        sub: blueBuffer === 0
+          ? "You’re right on the line. Your next home day drops you into yellow."
+          : "You could work from home for your next " + (blueBuffer === 1 ? "working day" : blueBuffer + " working days") + " and still be in blue. Every 3 days in the office earns you 2 more."
+      };
+    }
+    if (key === "yellow") {
+      return {
+        num: toBlue,
+        head: plural(toBlue, "office day to get back to blue", "office days to get back to blue"),
+        sub: "Back to back. You’ve got " + yellowBuffer + " " + plural(yellowBuffer, "home day", "home days") + " before purple."
+      };
+    }
+    return {
+      num: toYellow,
+      head: plural(toYellow, "office day to reach yellow", "office days to reach yellow"),
+      sub: "Back to back. Blue is " + toBlue + " " + plural(toBlue, "office day", "office days") + " away."
+    };
+  }
+  // Financial year runs 1 May to 30 April
+  function fyEndKey() {
+    var t = today();
+    return (t.getMonth() >= 4 ? t.getFullYear() + 1 : t.getFullYear()) + "-04-30";
+  }
+  function fyStartKey() { return (parseInt(fyEndKey().slice(0, 4), 10) - 1) + "-05-01"; }
+  function remainingDays() {
+    var b = state.baseline, tk = todayKey(), end = fyEndKey(), n = 0;
+    for (var d = today(); keyOf(d) <= end; d = addDays(d, 1)) {
+      var k = keyOf(d);
+      if (!isWorkingDay(d) || k <= b.asOf) continue;
+      if (k === tk && state.days[k]) continue;
+      n++;
+    }
+    return n;
+  }
+
+  function series() {
+    var b = state.baseline;
+    if (!b) return [];
+    var o = b.office, a = b.available, tk = todayKey();
+    var pts = [{ k: b.asOf, v: a ? (o / a) * 100 : 0 }];
+    Object.keys(state.days).filter(function (k) { return k > b.asOf && k <= tk; }).sort().forEach(function (k) {
+      var s = state.days[k];
+      if (s === "office") { o++; a++; }
+      else if (s === "home") { a++; }
+      else return;
+      pts.push({ k: k, v: (o / a) * 100 });
+    });
+    return pts;
+  }
+
+  // ---- Rendering ----
+  function buildDial() {
+    function at(p, r) { var t = Math.PI * (1 - p); return [180 + r * Math.cos(t), 184 - r * Math.sin(t)]; }
+    function seg(p, r1, r2) {
+      var s = at(p, r1), e = at(p, r2);
+      return "M" + s[0].toFixed(2) + " " + s[1].toFixed(2) + " L" + e[0].toFixed(2) + " " + e[1].toFixed(2);
+    }
+    var minor = [], major = [];
+    for (var i = 0; i <= 20; i++) {
+      if (i === 8 || i === 12) continue;
+      if (i % 2) minor.push(seg(i / 20, 125, 133));
+      else major.push(seg(i / 20, 118, 133));
+    }
+    $("tkMinor").setAttribute("d", minor.join(" "));
+    $("tkMajor").setAttribute("d", major.join(" "));
+    $("tkCut").setAttribute("d", seg(0.4, 114, 166) + " " + seg(0.6, 114, 166));
+  }
+
+  function renderSync() {
+    $("sync").setAttribute("data-mode", state.canSave ? "local" : "error");
+    $("syncText").textContent = state.canSave ? "Saved on this device" : "Not saving on this device";
+  }
+
+  function renderScore() {
+    var b = state.baseline;
+    var stats = ["sOffice", "sHome", "sAbs", "sAvail"];
+    if (!b) {
+      $("score").setAttribute("data-zone", "none");
+      $("pctNum").textContent = "—";
+      $("availLine").textContent = state.ready ? "Add your starting figures to see your score." : "Loading your figures…";
+      $("zoneChip").hidden = true;
+      $("buffer").hidden = true;
+      stats.forEach(function (id) { $(id).textContent = "—"; });
+      $("needle").style.transform = "rotate(0deg)";
+      $("dial").setAttribute("aria-label", "Speedometer with no score yet");
+      return;
+    }
+    var t = totals();
+    var pct = pctOf(t.office, t.available);
+    var key = zoneOf(pct);
+    var g = guidance(t.office, t.available, key);
+    $("score").setAttribute("data-zone", key);
+    $("pctNum").textContent = pct.toFixed(1);
+    $("availLine").textContent = t.office + " of " + t.available + " available " + plural(t.available, "day", "days") + " in the office";
+    $("zoneChip").hidden = false;
+    $("zoneLabel").textContent = ZONE_LABEL[key];
+    $("buffer").hidden = false;
+    $("bufNum").textContent = String(g.num);
+    $("bufHead").textContent = g.head;
+    $("bufSub").textContent = g.sub;
+    $("sOffice").textContent = String(t.office);
+    $("sHome").textContent = String(t.home);
+    $("sAbs").textContent = String(t.absence);
+    $("sAvail").textContent = String(t.available);
+    $("needle").style.transform = "rotate(" + (Math.min(100, Math.max(0, pct)) * 1.8).toFixed(2) + "deg)";
+    $("dial").setAttribute("aria-label", "Speedometer at " + pct.toFixed(1) + "%, in the " + key + " zone. Cut-offs at 40% and 60%.");
+  }
+
+  function renderCheckin() {
+    var b = state.baseline, k = state.sel;
+    var enabled = !!(state.ready && b && k);
+    var s = enabled ? state.days[k] : null;
+    var eyebrow = "Check in", title, status = state.message;
+
+    if (!state.ready) title = "Loading your check-ins…";
+    else if (!b) {
+      title = "Add your starting figures first";
+      status = status || "Your score starts from the numbers on your office attendance dashboard.";
+    } else if (!k) {
+      title = "You’re up to date";
+      status = status || "Your starting figures already cover today. Check in on your next working day.";
+    } else {
+      var isToday = k === todayKey();
+      eyebrow = isToday ? "Today · " + longDate(k) : longDate(k);
+      title = isToday ? "Where are you today?" : "Where were you on " + DAY_NAMES[parseKey(k).getDay()] + "?";
+    }
+    $("ciEyebrow").textContent = eyebrow;
+    $("ciTitle").textContent = title;
+
+    var off = !!REASONS[s] || (enabled && state.pickingReason);
+    Array.prototype.forEach.call(document.querySelectorAll(".choice"), function (btn) {
+      var st = btn.getAttribute("data-status");
+      btn.disabled = !enabled;
+      btn.setAttribute("aria-pressed", String(st === "off" ? off : s === st));
+    });
+    $("reasons").hidden = !(enabled && off);
+    Array.prototype.forEach.call(document.querySelectorAll(".reason"), function (btn) {
+      btn.setAttribute("aria-pressed", String(s === btn.getAttribute("data-reason")));
+    });
+    $("clearDay").hidden = !(enabled && s);
+
+    $("prevDay").disabled = !enabled || !stepFrom(k, -1);
+    $("nextDay").disabled = !enabled || !stepFrom(k, 1);
+    var input = $("dayInput");
+    input.disabled = !(state.ready && b && latestLoggable());
+    input.max = todayKey();
+    input.min = b ? keyOf(addDays(parseKey(b.asOf), 1)) : "";
+    if (document.activeElement !== input) input.value = k || "";
+
+    if (!status && enabled) {
+      if (state.pickingReason && !REASONS[s]) status = "Pick a reason to save it.";
+      else if (s) status = "Logged as " + labelFor(s).toLowerCase() + ".";
+      else status = "Tap one to log the day.";
+    }
+    $("ciStatus").textContent = status || "";
+  }
+
+  function renderWeek() {
+    var b = state.baseline, tk = todayKey(), t = today();
+    var mon = addDays(t, -((t.getDay() + 6) % 7));
+    var html = [], offChips = [], office = 0, plannedOffice = 0, absent = 0, working = 0, included = false, futureDays = 0;
+    var extra = { office: 0, available: 0 };
+    for (var i = 0; i < 5; i++) {
+      var d = addDays(mon, i), k = keyOf(d), s, label, plan = state.plans[k];
+      var dayShort = DAY_NAMES[d.getDay()].slice(0, 3);
+      var head = '<span class="wk-day">' + dayShort + '</span><span class="wk-date">' + d.getDate() + '</span>';
+      if (!BANK_HOLIDAYS[k]) working++;
+
+      // Days still to come: a plain In / Out choice (days off live in their own small row)
+      if (b && !BANK_HOLIDAYS[k] && k > tk && k > b.asOf) {
+        futureDays++;
+        offChips.push('<button type="button" class="off-chip" data-k="' + k + '" aria-pressed="' + (plan === "off") + '" aria-label="Day off on ' + longDate(k) + '">' + dayShort + '</button>');
+        if (plan === "off") {
+          absent++;
+          html.push('<div class="wk" data-s="plan-off">' + head + '<span class="wk-mark" aria-hidden="true"></span><span class="wk-label">Day off</span></div>');
+        } else {
+          var isIn = plan === "office";
+          if (isIn) { plannedOffice++; extra.office++; }
+          extra.available++;
+          html.push(
+            '<div class="wk" data-s="future">' + head +
+            '<div class="wk-io" role="group" aria-label="' + longDate(k) + '">' +
+            '<button type="button" class="io" data-k="' + k + '" data-v="office" aria-pressed="' + isIn + '" aria-label="Office" title="Office">' + ICON_OFFICE + '</button>' +
+            '<button type="button" class="io" data-k="' + k + '" data-v="home" aria-pressed="' + !isIn + '" aria-label="Home" title="Home">' + ICON_HOME + '</button>' +
+            '</div></div>'
+          );
+        }
+        continue;
+      }
+
+      if (BANK_HOLIDAYS[k]) { s = "bank"; label = "Bank hol"; }
+      else if (!b) { s = k > tk ? "future" : "open"; label = ""; }
+      else if (k <= b.asOf) { s = "included"; label = "Included"; included = true; }
+      else {
+        var v = state.days[k];
+        if (v === "office") { s = "office"; label = "Office"; office++; }
+        else if (v === "home") { s = "home"; label = "Home"; }
+        else if (REASONS[v]) { s = "off"; label = REASON_SHORT[v]; absent++; }
+        else if (plan === "office") { s = "plan-office"; label = "Planned in"; plannedOffice++; extra.office++; extra.available++; }
+        else if (plan === "off") { s = "plan-off"; label = "Day off"; absent++; }
+        else { s = "open"; label = "Not logged"; extra.available++; }
+      }
+      var loggable = canLog(k);
+      html.push(
+        '<button type="button" class="wk" data-k="' + k + '" data-s="' + s + '"' + (loggable ? "" : " disabled") +
+        ' aria-pressed="' + (loggable && k === state.sel) + '" aria-label="' + longDate(k) + (label ? ": " + label : "") + '">' +
+        head + '<span class="wk-mark" aria-hidden="true"></span><span class="wk-label">' + (label || "&nbsp;") + '</span></button>'
+      );
+    }
+    $("weekStrip").innerHTML = html.join("");
+    $("wkOff").hidden = !futureDays;
+    $("wkOffChips").innerHTML = offChips.join("");
+    $("wkRange").textContent = shortDate(keyOf(mon)) + " – " + shortDate(keyOf(addDays(mon, 4)));
+
+    var target = Math.max(0, Math.ceil(0.6 * (working - absent) - 1e-9));
+    var total = office + plannedOffice;
+    var pips = [];
+    for (var p = 0; p < Math.max(target, total); p++) pips.push('<span class="pip' + (p < office ? " on" : (p < total ? " plan" : "")) + '"></span>');
+    $("pips").innerHTML = b ? pips.join("") : "";
+    $("wkText").textContent = !b ? "Add your starting figures first"
+      : plannedOffice
+        ? office + " logged + " + plannedOffice + " planned: " + total + " of " + target + " office " + plural(target, "day", "days")
+        : office + " of " + target + " office " + plural(target, "day", "days");
+
+    var pr = $("predict");
+    pr.hidden = !b;
+    if (b) {
+      var t0 = totals();
+      var now = pctOf(t0.office, t0.available);
+      var then = pctOf(t0.office + extra.office, t0.available + extra.available);
+      var z = zoneOf(then);
+      var diff = Math.round((then - now) * 10) / 10;
+      pr.setAttribute("data-zone", z);
+      $("prNum").textContent = then.toFixed(1) + "%";
+      $("prZone").textContent = ZONE_LABEL[z];
+      $("prDelta").textContent = diff === 0 ? "Same as now" : (diff > 0 ? "+" : "−") + Math.abs(diff).toFixed(1) + " on now";
+    }
+
+    var hints = [];
+    if (b && futureDays) hints.push("Pick office or home for the days ahead to see where you’ll finish the week.");
+    if (included) hints.push("Days up to " + shortDate(b.asOf) + " are already included in your starting figures.");
+    $("wkHint").hidden = !hints.length;
+    $("wkHint").textContent = hints.join(" ");
+  }
+
+  function f1(n) { return n.toFixed(1); }
+
+  function renderTrend() {
+    var svg = $("trendSvg"), pts = series(), b = state.baseline;
+    svg.toggleAttribute("hidden", !pts.length);
+    if (!pts.length) {
+      svg.innerHTML = "";
+      $("trendSub").textContent = "";
+      $("trendNote").textContent = state.ready ? "Your trend starts once your starting figures are in." : "";
+      return;
+    }
+    var W = Math.max(300, Math.min(640, Math.round(svg.getBoundingClientRect().width || 520)));
+    svg.setAttribute("viewBox", "0 0 " + W + " 220");
+    var x0 = 44, x1 = W - 14, y0 = 14, y1 = 190, n = pts.length;
+    var vals = pts.map(function (p) { return p.v; });
+    var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+    var lo = Math.max(0, Math.min(35, Math.floor(mn) - 3));
+    var hi = Math.min(100, Math.max(75, Math.ceil(mx) + 3));
+    function Y(v) { return y1 - ((v - lo) / (hi - lo)) * (y1 - y0); }
+    function X(i) { return n === 1 ? x0 : x0 + (i * (x1 - x0)) / (n - 1); }
+    var h = [];
+    h.push('<rect class="band-blue" x="' + x0 + '" y="' + f1(Y(hi)) + '" width="' + (x1 - x0) + '" height="' + f1(Y(60) - Y(hi)) + '"></rect>');
+    h.push('<rect class="band-yellow" x="' + x0 + '" y="' + f1(Y(60)) + '" width="' + (x1 - x0) + '" height="' + f1(Y(40) - Y(60)) + '"></rect>');
+    h.push('<rect class="band-purple" x="' + x0 + '" y="' + f1(Y(40)) + '" width="' + (x1 - x0) + '" height="' + f1(Y(lo) - Y(40)) + '"></rect>');
+    h.push('<line class="cut-line" x1="' + x0 + '" y1="' + f1(Y(60)) + '" x2="' + x1 + '" y2="' + f1(Y(60)) + '"></line>');
+    h.push('<line class="cut-line" x1="' + x0 + '" y1="' + f1(Y(40)) + '" x2="' + x1 + '" y2="' + f1(Y(40)) + '"></line>');
+    h.push('<text class="ax" x="' + (x0 - 6) + '" y="' + f1(Y(hi) + 4) + '" text-anchor="end">' + hi + '%</text>');
+    h.push('<text class="ax ax-strong" x="' + (x0 - 6) + '" y="' + f1(Y(60) + 4) + '" text-anchor="end">60%</text>');
+    h.push('<text class="ax ax-strong" x="' + (x0 - 6) + '" y="' + f1(Y(40) + 4) + '" text-anchor="end">40%</text>');
+    h.push('<text class="ax" x="' + (x0 - 6) + '" y="' + f1(Y(lo)) + '" text-anchor="end">' + lo + '%</text>');
+    h.push('<text class="zl zl-blue" x="' + (x1 - 6) + '" y="' + f1(Y(hi) + 15) + '" text-anchor="end">Blue</text>');
+    h.push('<text class="zl zl-yellow" x="' + (x1 - 6) + '" y="' + f1(Y(40) - 7) + '" text-anchor="end">Yellow</text>');
+    h.push('<text class="zl zl-purple" x="' + (x1 - 6) + '" y="' + f1(Y(lo) - 6) + '" text-anchor="end">Purple</text>');
+
+    var last = pts[n - 1];
+    if (n === 1) {
+      h.push('<line class="t-guide" x1="' + x0 + '" y1="' + f1(Y(last.v)) + '" x2="' + x1 + '" y2="' + f1(Y(last.v)) + '"></line>');
+    } else {
+      var d = pts.map(function (p, i) { return (i ? "L" : "M") + f1(X(i)) + " " + f1(Y(p.v)); }).join(" ");
+      h.push('<path class="t-line" d="' + d + '"></path>');
+    }
+    pts.forEach(function (p, i) {
+      var isLast = i === n - 1;
+      if (!isLast && n > 60) return;
+      var z = zoneOf(Math.round(p.v * 10) / 10);
+      h.push('<circle class="t-pt t-pt-' + z + '" cx="' + f1(X(i)) + '" cy="' + f1(Y(p.v)) + '" r="' + (isLast ? 6 : 3.5) + '"></circle>');
+    });
+    var lx = X(n - 1), ly = Y(last.v);
+    var labelY = ly - 12 < y0 + 10 ? ly + 22 : ly - 12;
+    h.push('<text class="t-end" x="' + f1(n === 1 ? lx + 10 : lx - 8) + '" y="' + f1(labelY) + '" text-anchor="' + (n === 1 ? "start" : "end") + '">' + (Math.round(last.v * 10) / 10).toFixed(1) + '%</text>');
+    h.push('<text class="ax" x="' + x0 + '" y="212">Start · ' + shortDate(b.asOf) + '</text>');
+    if (n > 1) h.push('<text class="ax" x="' + x1 + '" y="212" text-anchor="end">' + (last.k === todayKey() ? "Today" : shortDate(last.k)) + '</text>');
+    svg.innerHTML = h.join("");
+    svg.setAttribute("aria-label", "Running attendance from " + f1(pts[0].v) + "% on " + shortDate(b.asOf) + " to " + f1(last.v) + "% now, over " + (n - 1) + " logged " + plural(n - 1, "day", "days") + ".");
+
+    var logged = n - 1;
+    $("trendSub").textContent = "Since " + shortDate(b.asOf);
+    $("trendNote").textContent = logged === 0
+      ? "This is where your starting figures leave you. Each office or home day you log adds a point."
+      : logged + " office or home " + plural(logged, "day", "days") + " logged since your starting figures.";
+  }
+
+  function renderFY() {
+    var b = state.baseline, end = fyEndKey();
+    var endLabel = shortDate(end) + " " + end.slice(0, 4);
+    $("fyEnd").textContent = "Ends " + endLabel;
+    $("fPlannedLabel").textContent = "Days off still to take before " + longDate(end).replace(/^\w+ /, "");
+    var planned = $("fPlanned");
+    planned.disabled = !b;
+    if (document.activeElement !== planned) planned.value = String(state.planned);
+
+    var num = "—", head = "office days a week", sub = "", fill = 0, left = "—", needTxt = "—", spare = "—";
+    if (!b) {
+      sub = "Add your starting figures to see what you need each week.";
+    } else if (b.asOf < fyStartKey()) {
+      sub = "A new financial year has started. Update your starting figures from your dashboard to carry on.";
+    } else {
+      var t = totals(), R = remainingDays(), Reff = Math.max(0, R - state.planned);
+      var need = Math.ceil((3 * (t.available + Reff) - 5 * t.office) / 5);
+      left = String(Reff);
+      if (Reff === 0) {
+        num = "0";
+        sub = "There are no working days left to count this financial year.";
+        needTxt = "0"; spare = "0";
+      } else if (need <= 0) {
+        num = "0";
+        head = "office days a week needed";
+        sub = "You’ve already banked enough to finish the year above 60%.";
+        needTxt = "0"; spare = String(Reff);
+      } else if (need > Reff) {
+        num = "5";
+        head = "office days a week, and still short";
+        sub = "Even going in every working day, you’d finish on " + pctOf(t.office + Reff, t.available + Reff).toFixed(1) + "%.";
+        needTxt = String(need); spare = "0"; fill = 5;
+      } else {
+        var per = Math.ceil((need / Reff) * 50) / 10;
+        num = per.toFixed(1);
+        fill = per;
+        sub = "On average, to finish the year on 60% or more. That’s " + need + " of the " + Reff + " working days left" + (state.planned ? " after your days off." : ".");
+        needTxt = String(need); spare = String(Reff - need);
+      }
+    }
+    $("fyNum").textContent = num;
+    $("fyHead").textContent = head;
+    $("fySub").textContent = sub;
+    $("fyLeft").textContent = left;
+    $("fyNeed").textContent = needTxt;
+    $("fySpare").textContent = spare;
+    var cells = [];
+    for (var i = 0; i < 5; i++) {
+      var w = Math.max(0, Math.min(1, fill - i)) * 100;
+      cells.push('<div class="fy-cell"><div class="fy-bar"><span class="fy-fill" style="width: ' + w.toFixed(0) + '%"></span></div><span class="fy-d">' + DAY_NAMES[i + 1].slice(0, 3) + '</span></div>');
+    }
+    $("fyWeek").innerHTML = cells.join("");
+  }
+
+  function updateCheck() {
+    var o = toInt($("fOffice").value.trim()), a = toInt($("fAvail").value.trim());
+    $("fCheck").textContent = (o === null || a === null || a < 1 || o > a)
+      ? ""
+      : "That works out at " + pctOf(o, a).toFixed(1) + "%. It should match the office attendance % on your dashboard.";
+  }
+
+  function renderSetup() {
+    var b = state.baseline, det = $("setup");
+    $("setupSub").textContent = b
+      ? b.office + " office · " + b.available + " available · " + b.absence + " absence · to " + shortDate(b.asOf)
+      : "Three numbers from your attendance dashboard and you’re set";
+    if (state.ready && !b && !det.open) det.open = true;
+    if (!state.formDirty) {
+      $("fOffice").value = b ? String(b.office) : "";
+      $("fAvail").value = b ? String(b.available) : "";
+      $("fAbs").value = b ? String(b.absence) : "";
+      $("fAsOf").value = b ? b.asOf : lastWorkingDayBefore(today());
+    }
+    $("fAsOf").max = todayKey();
+    updateCheck();
+    var count = Object.keys(state.days).length;
+    $("resetSection").hidden = count === 0;
+    $("resetText").textContent = "Clear all " + count + " " + plural(count, "check-in", "check-ins") + "? Your starting figures stay.";
+    $("exportBtn").disabled = !b;
+  }
+
+  function render() {
+    document.body.classList.toggle("needs-setup", state.ready && !state.baseline);
+    renderSync();
+    renderScore();
+    renderFY();
+    renderCheckin();
+    renderWeek();
+    renderTrend();
+    renderSetup();
+  }
+
+  // ---- Actions ----
+  function saveDay(k, status) {
+    if (!canLog(k)) return;
+    if (status) { state.days[k] = status; delete state.plans[k]; } else delete state.days[k];
+    state.pickingReason = false;
+    state.message = status ? "Saved: " + labelFor(status).toLowerCase() + " on " + shortDay(k) + "." : "Cleared " + shortDay(k) + ".";
+    writeStore();
+    render();
+  }
+  function selectDay(k) {
+    if (!canLog(k)) return;
+    state.sel = k;
+    state.pickingReason = false;
+    state.message = "";
+    render();
+  }
+
+  $("choices").addEventListener("click", function (e) {
+    var btn = e.target.closest(".choice");
+    if (!btn || btn.disabled || !state.sel) return;
+    var st = btn.getAttribute("data-status");
+    if (st === "off") {
+      if (REASONS[state.days[state.sel]]) return;
+      state.pickingReason = true;
+      state.message = "";
+      render();
+      var first = document.querySelector(".reason");
+      if (first) first.focus();
+      return;
+    }
+    saveDay(state.sel, st);
+  });
+  $("reasons").addEventListener("click", function (e) {
+    var btn = e.target.closest(".reason");
+    if (!btn || !state.sel) return;
+    saveDay(state.sel, btn.getAttribute("data-reason"));
+  });
+  $("clearDay").addEventListener("click", function () { if (state.sel) saveDay(state.sel, null); });
+  $("prevDay").addEventListener("click", function () { selectDay(stepFrom(state.sel, -1)); });
+  $("nextDay").addEventListener("click", function () { selectDay(stepFrom(state.sel, 1)); });
+  $("dayInput").addEventListener("change", function () {
+    var v = this.value;
+    if (canLog(v)) { selectDay(v); return; }
+    if (v && state.baseline) {
+      state.message = "Pick a weekday from " + shortDate(keyOf(addDays(parseKey(state.baseline.asOf), 1))) + " to today. Weekends and bank holidays don’t count.";
+      renderCheckin();
+    }
+  });
+  $("weekStrip").addEventListener("click", function (e) {
+    var io = e.target.closest(".io");
+    if (io) {
+      var pk = io.getAttribute("data-k"), pv = io.getAttribute("data-v");
+      if (pv === "office") state.plans[pk] = "office"; else delete state.plans[pk];
+      writeStore();
+      renderWeek();
+      var again = document.querySelector('.io[data-k="' + pk + '"][data-v="' + pv + '"]');
+      if (again) again.focus();
+      return;
+    }
+    var btn = e.target.closest("button.wk");
+    if (!btn || btn.disabled) return;
+    selectDay(btn.getAttribute("data-k"));
+    var ci = $("checkin");
+    if (ci.getBoundingClientRect().top < 0 && ci.scrollIntoView) ci.scrollIntoView({ block: "start", behavior: "smooth" });
+  });
+
+  $("wkOff").addEventListener("click", function (e) {
+    var chip = e.target.closest(".off-chip");
+    if (!chip) return;
+    var k = chip.getAttribute("data-k");
+    if (state.plans[k] === "off") delete state.plans[k]; else state.plans[k] = "off";
+    writeStore();
+    renderWeek();
+    var again = document.querySelector('.off-chip[data-k="' + k + '"]');
+    if (again) again.focus();
+  });
+
+  $("baselineForm").addEventListener("input", function () {
+    state.formDirty = true;
+    $("formMsg").textContent = "";
+    $("formMsg").classList.remove("err");
+    updateCheck();
+  });
+  $("baselineForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var o = toInt($("fOffice").value.trim());
+    var a = toInt($("fAvail").value.trim());
+    var absRaw = $("fAbs").value.trim();
+    var ab = absRaw === "" ? 0 : toInt(absRaw);
+    var asOf = $("fAsOf").value;
+    var err = "";
+    if (a === null || a < 1) err = "Enter your available working days as a whole number above 0.";
+    else if (o === null) err = "Enter your days in the office as a whole number.";
+    else if (o > a) err = "Office days can’t be more than available days.";
+    else if (ab === null) err = "Enter absence days as a whole number.";
+    else if (!isKey(asOf)) err = "Pick the date your figures run up to.";
+    else if (asOf > todayKey()) err = "The figures date can’t be in the future.";
+    var msg = $("formMsg");
+    if (err) { msg.textContent = err; msg.classList.add("err"); return; }
+    var first = !state.baseline;
+    state.baseline = { office: o, available: a, absence: ab, asOf: asOf };
+    state.formDirty = false;
+    state.message = "";
+    ensureSel();
+    var ok = writeStore();
+    msg.classList.toggle("err", !ok);
+    msg.textContent = ok ? "Saved. Your score now starts from these figures." : "This browser isn’t letting the tracker save.";
+    if (first && ok) $("setup").open = false;
+    render();
+  });
+  $("setup").addEventListener("toggle", function () { if (!this.open) state.formDirty = false; });
+  $("fPlanned").addEventListener("input", function () {
+    state.planned = toInt(this.value.trim()) || 0;
+    writeStore();
+    renderFY();
+  });
+
+  $("exportBtn").addEventListener("click", function () {
+    if (!state.baseline) return;
+    var data = JSON.stringify({ app: "office-attendance-tracker", exported: new Date().toISOString(), v: 1, baseline: state.baseline, days: cleanDays(state.days), plannedOff: state.planned, plannedDays: cleanPlans(state.plans) }, null, 2);
+    var url = URL.createObjectURL(new Blob([data], { type: "application/json" }));
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "office-attendance-backup-" + todayKey() + ".json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    var m = $("backupMsg");
+    m.classList.remove("err");
+    m.textContent = "Backup downloaded. Keep it somewhere safe, like your OneDrive.";
+  });
+  $("importFile").addEventListener("change", function () {
+    var file = this.files && this.files[0];
+    var input = this;
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var m = $("backupMsg");
+      try {
+        var d = JSON.parse(String(reader.result));
+        var b = cleanBaseline(d && d.baseline);
+        if (!b) throw new Error("not a backup");
+        state.baseline = b;
+        state.days = cleanDays(d.days);
+        state.planned = toInt(d.plannedOff) || 0;
+        state.plans = cleanPlans(d.plannedDays);
+        state.formDirty = false;
+        state.message = "";
+        state.sel = null;
+        ensureSel();
+        var ok = writeStore();
+        var n = Object.keys(state.days).length;
+        m.classList.toggle("err", !ok);
+        m.textContent = ok ? "Restored your starting figures and " + n + " " + plural(n, "check-in", "check-ins") + "." : "This browser isn’t letting the tracker save.";
+      } catch (e) {
+        m.classList.add("err");
+        m.textContent = "That file isn’t a tracker backup. Pick the .json file you downloaded from here.";
+      }
+      input.value = "";
+      render();
+    };
+    reader.readAsText(file);
+  });
+
+  $("resetBtn").addEventListener("click", function () { $("resetConfirm").hidden = false; $("resetNo").focus(); });
+  $("resetNo").addEventListener("click", function () { $("resetConfirm").hidden = true; $("resetBtn").focus(); });
+  $("resetYes").addEventListener("click", function () {
+    state.days = {};
+    state.message = "All check-ins cleared.";
+    $("resetConfirm").hidden = true;
+    ensureSel();
+    writeStore();
+    render();
+  });
+
+  window.addEventListener("storage", function (e) {
+    if (e.key !== STORE_KEY) return;
+    readStore();
+    ensureSel();
+    render();
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && state.ready) { ensureSel(); render(); }
+  });
+  var resizeTimer = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(renderTrend, 150);
+  });
+
+  // ---- Install as an app ----
+  var deferredInstall = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredInstall = e;
+    $("installBtn").hidden = false;
+  });
+  $("installBtn").addEventListener("click", function () {
+    var ev = deferredInstall;
+    if (!ev) return;
+    deferredInstall = null;
+    ev.prompt();
+    $("installBtn").hidden = true;
+  });
+  window.addEventListener("appinstalled", function () {
+    deferredInstall = null;
+    $("installBtn").hidden = true;
+  });
+
+  // ---- Offline support ----
+  var secure = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  if (secure && "serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () { /* offline support unavailable */ });
+    });
+  }
+  var installed = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches;
+  if (secure && installed && navigator.storage && navigator.storage.persist) {
+    navigator.storage.persist().catch(function () { /* not granted */ });
+  }
+
+  buildDial();
+  readStore();
+  state.ready = true;
+  ensureSel();
+  render();
+})();
+</script>
+</body>
+</html>
