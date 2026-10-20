@@ -1,6 +1,6 @@
 // Attendance-O-Meter service worker: keeps the app working offline.
 // Bump VERSION whenever any app file changes so everyone picks up the new copy.
-var VERSION = "aom-v3";
+var VERSION = "aom-v4";
 var CORE = [
   "./",
   "./index.html",

@@ -105,12 +105,13 @@ button, input { font: inherit; color: inherit; }
 /* Grid */
 .grid { display: flex; flex-direction: column; gap: 16px; }
 .col { display: contents; }
-.checkin { order: 1; }
-.score { order: 2; }
+.score { order: 1; }
+.checkin { order: 2; }
 .fy { order: 3; }
 .week { order: 4; }
 .trend { order: 5; }
 .setup { order: 6; }
+.data { order: 7; }
 .needs-setup .setup { order: 0; }
 @media (min-width: 880px) {
   .grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "a b" "a c"; align-items: start; gap: 20px; }
@@ -329,6 +330,60 @@ details[open] .chev { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) {
   .needle, .choice, .chev { transition: none; }
 }
+/* Your data */
+.btn-ghost { gap: 8px; }
+.btn-ghost svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.btn-sm { height: 38px; padding: 0 14px; font-size: 13px; }
+#backupMsg { margin-top: 10px; }
+#backupMsg:empty { display: none; }
+.reset { margin-top: 6px; }
+
+/* Trend footer */
+.trend-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 10px; }
+.trend-foot .hint { margin: 0; flex: 1 1 220px; }
+
+/* Fill in earlier days */
+dialog.hist { width: min(640px, calc(100vw - 32px)); max-height: min(88vh, 900px); padding: 0; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 60px rgba(13, 20, 26, 0.3); }
+dialog.hist[open] { display: flex; flex-direction: column; }
+dialog.hist::backdrop { background: rgba(13, 20, 26, 0.5); }
+.hist-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 20px 20px 0; }
+.hist-head h2 { font-family: var(--font-display); font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+.hist-head .small { margin-top: 4px; }
+.hist-status { margin: 12px 20px; padding: 10px 14px; border-radius: 12px; background: var(--blue-tint); font-size: 13px; font-weight: 700; line-height: 1.45; }
+.hist-weeks { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 20px 6px; display: flex; flex-direction: column; gap: 12px; }
+.hw { border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+.hw-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; margin-bottom: 8px; }
+.hw-head h3 { font-size: 14px; }
+.hw-head .link-btn { min-height: 32px; font-size: 13px; }
+.hw-days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.hd { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 108px; padding: 8px 2px; border-radius: 12px; background: var(--soft); border: 1.5px solid transparent; }
+.hd-empty { border-style: dashed; border-color: var(--line); background: var(--surface); }
+.hd-muted { opacity: 0.6; }
+.hd-note { margin-top: auto; margin-bottom: 6px; font-size: 11px; font-weight: 700; color: var(--muted); text-align: center; }
+.hist-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 20px 20px; border-top: 1px solid var(--line); }
+.hist-foot .btn-primary { margin-left: auto; }
+
+/* Small window: the speedometer is the last thing left */
+@media (max-width: 600px) and (max-height: 540px) {
+  body:not(.needs-setup) .top, body:not(.needs-setup) .foot, body:not(.needs-setup) .col > :not(.score) { display: none; }
+  body:not(.needs-setup) .wrap { min-height: 100vh; min-height: 100dvh; justify-content: center; padding-block: 8px; gap: 0; }
+  body:not(.needs-setup) .score { border: 0; background: transparent; padding: 4px; }
+  body:not(.needs-setup) .score .card-head { margin-bottom: 2px; }
+  body:not(.needs-setup) .dial { max-width: min(100%, calc((100vh - 190px) * 1.7)); }
+  body:not(.needs-setup) .big { font-size: clamp(34px, 12vh, 72px); }
+  body:not(.needs-setup) .score .stats, body:not(.needs-setup) .buf-sub { display: none; }
+  body:not(.needs-setup) .score .buffer { margin-top: 12px; padding: 10px 14px; gap: 12px; }
+  body:not(.needs-setup) .buf-num { font-size: 34px; min-width: 34px; }
+  body:not(.needs-setup) .buf-head { font-size: 15px; }
+}
+@media (max-width: 600px) and (max-height: 400px) {
+  body:not(.needs-setup) .score .buffer, body:not(.needs-setup) .score .card-head { display: none; }
+  body:not(.needs-setup) .dial { max-width: min(100%, calc((100vh - 110px) * 1.7)); }
+}
+@media (max-width: 600px) and (max-height: 300px) {
+  body:not(.needs-setup) .avail { display: none; }
+  body:not(.needs-setup) .dial { max-width: min(100%, calc((100vh - 80px) * 1.7)); }
+}
 </style>
 </head>
 <body>
@@ -415,25 +470,8 @@ details[open] .chev { transform: rotate(180deg); }
           <div class="form-foot"><button type="submit" class="btn-primary">Save figures</button><p class="form-msg" id="formMsg" aria-live="polite"></p></div>
         </form>
 
-        <div class="section">
-          <h3>Backup</h3>
-          <p class="hint">Your check-ins are saved on this device. Download a backup now and then, or use one to move to another device. Restoring a backup replaces what’s saved here.</p>
-          <div class="btn-row">
-            <button type="button" class="btn-ghost" id="exportBtn">Download backup</button>
-            <input type="file" id="importFile" accept=".json,application/json" class="sr-only">
-            <label class="btn-ghost" for="importFile">Restore from backup</label>
-          </div>
-          <p class="form-msg" id="backupMsg" aria-live="polite" style="margin-top: 10px"></p>
-        </div>
-
-        <div class="section" id="resetSection">
-          <button type="button" class="link-btn" id="resetBtn">Clear all check-ins</button>
-          <div class="confirm" id="resetConfirm" hidden>
-            <p id="resetText">Clear every check-in? Your starting figures stay.</p>
-            <div class="btn-row"><button type="button" class="btn-danger" id="resetYes">Clear check-ins</button><button type="button" class="btn-ghost" id="resetNo">Keep them</button></div>
-          </div>
-        </div>
       </details>
+
     </div>
 
     <div class="col col-b">
@@ -505,13 +543,47 @@ details[open] .chev { transform: rotate(180deg); }
       <section class="card trend" aria-labelledby="trendTitle">
         <div class="card-head"><h2 id="trendTitle">How you got here</h2><p class="small" id="trendSub"></p></div>
         <svg class="trend-svg" id="trendSvg" viewBox="0 0 520 220" role="img" aria-label="Running attendance since your starting figures"></svg>
-        <p class="hint" id="trendNote"></p>
+        <div class="trend-foot"><p class="hint" id="trendNote"></p><button type="button" class="btn-ghost btn-sm" id="histOpen" hidden>Fill in earlier days</button></div>
+      </section>
+
+      <section class="card data" aria-labelledby="dataTitle">
+        <div class="card-head"><h2 id="dataTitle">Your data</h2><p class="small">Saved on this device only</p></div>
+        <div class="btn-row">
+          <button type="button" class="btn-ghost" id="exportBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>Download backup</button>
+          <input type="file" id="importFile" accept=".json,application/json" class="sr-only">
+          <label class="btn-ghost" for="importFile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4"></path><path d="M7 9l5-5 5 5"></path><path d="M5 20h14"></path></svg>Restore from backup</label>
+        </div>
+        <p class="form-msg" id="backupMsg" aria-live="polite"></p>
+        <p class="hint">Download a backup now and then, or use one to move to another device or browser. Restoring replaces what’s saved here.</p>
+        <div class="reset" id="resetSection">
+          <button type="button" class="link-btn" id="resetBtn">Clear all logged days</button>
+          <div class="confirm" id="resetConfirm" hidden>
+            <p id="resetText">Clear every logged day? Your starting figures stay.</p>
+            <div class="btn-row"><button type="button" class="btn-danger" id="resetYes">Clear them</button><button type="button" class="btn-ghost" id="resetNo">Keep them</button></div>
+          </div>
+        </div>
       </section>
     </div>
   </main>
 
   <p class="foot">Saved on this device and private to you. Weekends and England and Wales bank holidays are skipped.</p>
 </div>
+
+<dialog class="hist" id="hist" aria-labelledby="histTitle">
+  <div class="hist-head">
+    <div>
+      <h2 id="histTitle">Fill in earlier days</h2>
+      <p class="small">Days before your starting figures. They extend the chart without changing your score.</p>
+    </div>
+    <button type="button" class="icon-btn" id="histClose" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+  </div>
+  <p class="hist-status" id="histStatus" aria-live="polite"></p>
+  <div class="hist-weeks" id="histWeeks"></div>
+  <div class="hist-foot">
+    <button type="button" class="btn-ghost" id="histMore">Show 4 earlier weeks</button>
+    <button type="button" class="btn-primary" id="histDone">Done</button>
+  </div>
+</dialog>
 
 <script>
 (function () {
@@ -533,7 +605,7 @@ details[open] .chev { transform: rotate(180deg); }
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var MON_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-  var state = { ready: false, canSave: true, baseline: null, days: {}, planned: 0, plans: {}, sel: null, pickingReason: false, formDirty: false, message: "" };
+  var state = { ready: false, canSave: true, baseline: null, days: {}, planned: 0, plans: {}, history: {}, sel: null, pickingReason: false, formDirty: false, message: "" };
 
   function $(id) { return document.getElementById(id); }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
@@ -578,7 +650,7 @@ details[open] .chev { transform: rotate(180deg); }
     });
     return out;
   }
-  function snapshot() { return { v: 1, baseline: state.baseline, days: cleanDays(state.days), plannedOff: state.planned, plannedDays: cleanPlans(state.plans) }; }
+  function snapshot() { return { v: 1, baseline: state.baseline, days: cleanDays(state.days), plannedOff: state.planned, plannedDays: cleanPlans(state.plans), history: cleanHistory(state.history) }; }
 
   // ---- Saving in this browser ----
   function readStore() {
@@ -590,6 +662,7 @@ details[open] .chev { transform: rotate(180deg); }
         state.days = cleanDays(d && d.days);
         state.planned = toInt(d && d.plannedOff) || 0;
         state.plans = cleanPlans(d && d.plannedDays);
+        state.history = cleanHistory(d && d.history);
       }
       window.localStorage.setItem(STORE_KEY + ":probe", "1");
       window.localStorage.removeItem(STORE_KEY + ":probe");
@@ -705,11 +778,48 @@ details[open] .chev { transform: rotate(180deg); }
     return n;
   }
 
+  // ---- Earlier days: before the starting figures ----
+  function cleanHistory(hist) {
+    var out = {};
+    if (!hist || typeof hist !== "object") return out;
+    Object.keys(hist).forEach(function (k) {
+      var v = hist[k];
+      if (isKey(k) && (v === "office" || v === "home" || v === "off")) out[k] = v;
+    });
+    return out;
+  }
+  function knownBefore(k) {
+    var s = state.history[k] || state.days[k];
+    if (s === "office" || s === "home") return s;
+    return s ? "off" : null;
+  }
+  // Works back from the starting figures, one filled-in working day at a time, stopping at the first gap.
+  function historyChain() {
+    var b = state.baseline, start = fyStartKey();
+    var o = b.office, a = b.available, pts = [], filled = 0, next = null, over = false;
+    var d = parseKey(b.asOf);
+    for (var i = 0; i < 400; i++) {
+      var k = keyOf(d);
+      if (k < start) break;
+      if (isWorkingDay(d)) {
+        var s = knownBefore(k);
+        if (!s) { next = k; break; }
+        var o2 = o, a2 = a;
+        if (s === "office") { o2--; a2--; } else if (s === "home") { a2--; }
+        if (o2 < 0 || a2 < 0 || o2 > a2) { over = true; break; }
+        o = o2; a = a2; filled++;
+        if (s !== "off" && a > 0) pts.push({ k: lastWorkingDayBefore(d), v: (o / a) * 100 });
+      }
+      d = addDays(d, -1);
+    }
+    return { pts: pts.reverse(), filled: filled, next: next, over: over };
+  }
+
   function series() {
     var b = state.baseline;
     if (!b) return [];
     var o = b.office, a = b.available, tk = todayKey();
-    var pts = [{ k: b.asOf, v: a ? (o / a) * 100 : 0 }];
+    var pts = historyChain().pts.concat([{ k: b.asOf, v: a ? (o / a) * 100 : 0, start: true }]);
     Object.keys(state.days).filter(function (k) { return k > b.asOf && k <= tk; }).sort().forEach(function (k) {
       var s = state.days[k];
       if (s === "office") { o++; a++; }
@@ -920,6 +1030,7 @@ details[open] .chev { transform: rotate(180deg); }
   function renderTrend() {
     var svg = $("trendSvg"), pts = series(), b = state.baseline;
     svg.toggleAttribute("hidden", !pts.length);
+    $("histOpen").hidden = !b;
     if (!pts.length) {
       svg.innerHTML = "";
       $("trendSub").textContent = "";
@@ -965,16 +1076,18 @@ details[open] .chev { transform: rotate(180deg); }
     var lx = X(n - 1), ly = Y(last.v);
     var labelY = ly - 12 < y0 + 10 ? ly + 22 : ly - 12;
     h.push('<text class="t-end" x="' + f1(n === 1 ? lx + 10 : lx - 8) + '" y="' + f1(labelY) + '" text-anchor="' + (n === 1 ? "start" : "end") + '">' + (Math.round(last.v * 10) / 10).toFixed(1) + '%</text>');
-    h.push('<text class="ax" x="' + x0 + '" y="212">Start · ' + shortDate(b.asOf) + '</text>');
+    h.push('<text class="ax" x="' + x0 + '" y="212">' + (pts[0].start ? "Start · " : "") + shortDate(pts[0].k) + '</text>');
     if (n > 1) h.push('<text class="ax" x="' + x1 + '" y="212" text-anchor="end">' + (last.k === todayKey() ? "Today" : shortDate(last.k)) + '</text>');
     svg.innerHTML = h.join("");
-    svg.setAttribute("aria-label", "Running attendance from " + f1(pts[0].v) + "% on " + shortDate(b.asOf) + " to " + f1(last.v) + "% now, over " + (n - 1) + " logged " + plural(n - 1, "day", "days") + ".");
+    svg.setAttribute("aria-label", "Running attendance from " + f1(pts[0].v) + "% on " + shortDate(pts[0].k) + " to " + f1(last.v) + "% now.");
 
-    var logged = n - 1;
-    $("trendSub").textContent = "Since " + shortDate(b.asOf);
-    $("trendNote").textContent = logged === 0
-      ? "This is where your starting figures leave you. Each office or home day you log adds a point."
-      : logged + " office or home " + plural(logged, "day", "days") + " logged since your starting figures.";
+    var chain = historyChain(), after = n - 1 - chain.pts.length, parts = [];
+    if (chain.filled) parts.push(chain.filled + " earlier " + plural(chain.filled, "day", "days") + " filled in");
+    if (after) parts.push(after + " office or home " + plural(after, "day", "days") + " logged since your starting figures");
+    $("trendSub").textContent = "Since " + shortDate(pts[0].k);
+    $("trendNote").textContent = parts.length
+      ? parts.join(" and ") + "."
+      : "This is where your starting figures leave you. Each office or home day you log adds a point.";
   }
 
   function renderFY() {
@@ -1052,9 +1165,9 @@ details[open] .chev { transform: rotate(180deg); }
     }
     $("fAsOf").max = todayKey();
     updateCheck();
-    var count = Object.keys(state.days).length;
+    var count = Object.keys(state.days).length + Object.keys(state.history).length;
     $("resetSection").hidden = count === 0;
-    $("resetText").textContent = "Clear all " + count + " " + plural(count, "check-in", "check-ins") + "? Your starting figures stay.";
+    $("resetText").textContent = "Clear all " + count + " logged " + plural(count, "day", "days") + "? Your starting figures stay.";
     $("exportBtn").disabled = !b;
   }
 
@@ -1067,6 +1180,7 @@ details[open] .chev { transform: rotate(180deg); }
     renderWeek();
     renderTrend();
     renderSetup();
+    renderHist();
   }
 
   // ---- Actions ----
@@ -1188,7 +1302,7 @@ details[open] .chev { transform: rotate(180deg); }
 
   $("exportBtn").addEventListener("click", function () {
     if (!state.baseline) return;
-    var data = JSON.stringify({ app: "office-attendance-tracker", exported: new Date().toISOString(), v: 1, baseline: state.baseline, days: cleanDays(state.days), plannedOff: state.planned, plannedDays: cleanPlans(state.plans) }, null, 2);
+    var data = JSON.stringify({ app: "office-attendance-tracker", exported: new Date().toISOString(), v: 1, baseline: state.baseline, days: cleanDays(state.days), plannedOff: state.planned, plannedDays: cleanPlans(state.plans), history: cleanHistory(state.history) }, null, 2);
     var url = URL.createObjectURL(new Blob([data], { type: "application/json" }));
     var a = document.createElement("a");
     a.href = url;
@@ -1216,14 +1330,15 @@ details[open] .chev { transform: rotate(180deg); }
         state.days = cleanDays(d.days);
         state.planned = toInt(d.plannedOff) || 0;
         state.plans = cleanPlans(d.plannedDays);
+        state.history = cleanHistory(d.history);
         state.formDirty = false;
         state.message = "";
         state.sel = null;
         ensureSel();
         var ok = writeStore();
-        var n = Object.keys(state.days).length;
+        var n = Object.keys(state.days).length + Object.keys(state.history).length;
         m.classList.toggle("err", !ok);
-        m.textContent = ok ? "Restored your starting figures and " + n + " " + plural(n, "check-in", "check-ins") + "." : "This browser isn’t letting the tracker save.";
+        m.textContent = ok ? "Restored your starting figures and " + n + " logged " + plural(n, "day", "days") + "." : "This browser isn’t letting the tracker save.";
       } catch (e) {
         m.classList.add("err");
         m.textContent = "That file isn’t a tracker backup. Pick the .json file you downloaded from here.";
@@ -1238,7 +1353,8 @@ details[open] .chev { transform: rotate(180deg); }
   $("resetNo").addEventListener("click", function () { $("resetConfirm").hidden = true; $("resetBtn").focus(); });
   $("resetYes").addEventListener("click", function () {
     state.days = {};
-    state.message = "All check-ins cleared.";
+    state.history = {};
+    state.message = "All logged days cleared.";
     $("resetConfirm").hidden = true;
     ensureSel();
     writeStore();
@@ -1258,6 +1374,102 @@ details[open] .chev { transform: rotate(180deg); }
   window.addEventListener("resize", function () {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(renderTrend, 150);
+  });
+
+  // ---- Fill in earlier days ----
+  var histWeeks = 4, histNote = "";
+  function renderHist() {
+    var dlg = $("hist");
+    if (!dlg.open || !state.baseline) return;
+    var b = state.baseline, start = fyStartKey(), asOfD = parseKey(b.asOf);
+    var mon0 = addDays(asOfD, -((asOfD.getDay() + 6) % 7));
+    var html = [], reachedStart = false;
+    for (var w = 0; w < histWeeks; w++) {
+      var mon = addDays(mon0, -7 * w), monKey = keyOf(mon);
+      if (keyOf(addDays(mon, 4)) < start) { reachedStart = true; break; }
+      if (monKey <= start) reachedStart = true;
+      var cells = [], chips = [], fillable = 0;
+      for (var i = 0; i < 5; i++) {
+        var d = addDays(mon, i), k = keyOf(d), dayShort = DAY_NAMES[d.getDay()].slice(0, 3);
+        var head = '<span class="wk-day">' + dayShort + '</span><span class="wk-date">' + d.getDate() + '</span>';
+        var note = k > b.asOf ? "Check-in" : k < start ? "Last FY" : BANK_HOLIDAYS[k] ? "Bank hol" : "";
+        if (note) { cells.push('<div class="hd hd-muted">' + head + '<span class="hd-note">' + note + '</span></div>'); continue; }
+        fillable++;
+        var s = knownBefore(k);
+        chips.push('<button type="button" class="off-chip" data-hk="' + k + '" aria-pressed="' + (s === "off") + '" aria-label="Day off on ' + longDate(k) + '">' + dayShort + '</button>');
+        if (s === "off") { cells.push('<div class="hd">' + head + '<span class="hd-note">Day off</span></div>'); continue; }
+        cells.push('<div class="hd' + (s ? "" : " hd-empty") + '">' + head +
+          '<div class="wk-io" role="group" aria-label="' + longDate(k) + '">' +
+          '<button type="button" class="io" data-hk="' + k + '" data-v="office" aria-pressed="' + (s === "office") + '" aria-label="Office" title="Office">' + ICON_OFFICE + '</button>' +
+          '<button type="button" class="io" data-hk="' + k + '" data-v="home" aria-pressed="' + (s === "home") + '" aria-label="Home" title="Home">' + ICON_HOME + '</button>' +
+          '</div></div>');
+      }
+      html.push('<section class="hw" aria-label="Week of ' + shortDate(monKey) + '"><div class="hw-head"><h3>Week of ' + shortDate(monKey) + '</h3>' +
+        (fillable ? '<button type="button" class="link-btn hw-copy" data-wk="' + monKey + '">Copy the week after</button>' : '') + '</div>' +
+        '<div class="hw-days">' + cells.join("") + '</div>' +
+        (chips.length ? '<div class="wk-off"><span class="wk-off-label">Day off?</span><span class="wk-off-chips">' + chips.join("") + '</span></div>' : '') +
+        '</section>');
+    }
+    $("histWeeks").innerHTML = html.join("");
+    $("histMore").hidden = reachedStart;
+    var c = historyChain(), msg;
+    if (histNote) { msg = histNote; histNote = ""; }
+    else if (c.over) msg = "That’s more office or home days than your starting figures allow. Check the day you last changed.";
+    else if (!c.filled) msg = "Start with " + shortDay(c.next || b.asOf) + " and work backwards. The chart goes back as far as you fill in without gaps.";
+    else if (!c.next) msg = "All filled in, back to the start of the financial year.";
+    else msg = "The chart now goes back to " + shortDate(c.pts.length ? c.pts[0].k : b.asOf) + ". Next to fill in: " + shortDay(c.next) + ".";
+    $("histStatus").textContent = msg;
+  }
+  function copyWeekAfter(monKey) {
+    var b = state.baseline, start = fyStartKey(), mon = parseKey(monKey), changed = 0;
+    for (var i = 0; i < 5; i++) {
+      var d = addDays(mon, i), k = keyOf(d);
+      if (k > b.asOf || k < start || !isWorkingDay(d)) continue;
+      var s = knownBefore(keyOf(addDays(d, 7)));
+      if (s === "office" || s === "home") { state.history[k] = s; changed++; }
+    }
+    return changed;
+  }
+  function clearEarlier(k) {
+    delete state.history[k];
+    if (state.baseline && k <= state.baseline.asOf) delete state.days[k];
+  }
+  function closeHist() {
+    var dlg = $("hist");
+    if (dlg.close) dlg.close(); else dlg.removeAttribute("open");
+    $("histOpen").focus();
+  }
+  $("histOpen").addEventListener("click", function () {
+    if (!state.baseline) return;
+    histWeeks = 4;
+    var dlg = $("hist");
+    try { dlg.showModal(); } catch (e) { dlg.setAttribute("open", ""); }
+    renderHist();
+  });
+  $("histClose").addEventListener("click", closeHist);
+  $("histDone").addEventListener("click", closeHist);
+  $("hist").addEventListener("click", function (e) { if (e.target === this) closeHist(); });
+  $("histMore").addEventListener("click", function () { histWeeks += 4; renderHist(); });
+  $("histWeeks").addEventListener("click", function (e) {
+    var t = e.target.closest(".io[data-hk], .off-chip[data-hk], .hw-copy");
+    if (!t) return;
+    var k = t.getAttribute("data-hk"), refocus = "";
+    if (t.classList.contains("io")) {
+      var v = t.getAttribute("data-v");
+      if (knownBefore(k) === v) clearEarlier(k); else state.history[k] = v;
+      refocus = '.io[data-hk="' + k + '"][data-v="' + v + '"]';
+    } else if (t.classList.contains("off-chip")) {
+      if (knownBefore(k) === "off") clearEarlier(k); else state.history[k] = "off";
+      refocus = '.off-chip[data-hk="' + k + '"]';
+    } else {
+      var wk = t.getAttribute("data-wk");
+      if (!copyWeekAfter(wk)) histNote = "Nothing to copy yet. Fill in the week after first.";
+      refocus = '.hw-copy[data-wk="' + wk + '"]';
+    }
+    writeStore();
+    render();
+    var again = refocus && document.querySelector(refocus);
+    if (again) again.focus();
   });
 
   // ---- Install as an app ----
