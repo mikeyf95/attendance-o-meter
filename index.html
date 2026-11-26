@@ -19,7 +19,7 @@
 <style>
 @font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(fonts/bricolage-grotesque.woff2) format('woff2'); }
 @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(fonts/manrope.woff2) format('woff2'); }
-/* Layout: phone = one column, check-in first; from 880px two columns — check-in, week and starting figures on the left, speedometer and trend on the right */
+/* Layout: a headline band (speedometer + what to do next), then today & this week beside the trend; settings live in a drawer */
 :root {
   --bg: #EDF1F4;
   --surface: #FFFFFF;
@@ -102,34 +102,15 @@ button, input { font: inherit; color: inherit; }
 .sync .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
 .sync[data-mode="error"] .dot { background: var(--danger); }
 
-/* Grid */
-.grid { display: flex; flex-direction: column; gap: 16px; }
-.col { display: contents; }
-.score { order: 1; }
-.checkin { order: 2; }
-.week { order: 3; }
-.fy { order: 4; }
-.trend { order: 5; }
-.setup { order: 6; }
-.data { order: 7; }
-.needs-setup .setup { order: 0; }
-@media (min-width: 880px) {
-  .grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "a b" "a c"; align-items: start; gap: 20px; }
-  .col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-  .col-a { grid-area: a; }
-  .col-b { grid-area: b; }
-  .col-c { grid-area: c; }
+/* Layout */
+.layout { display: flex; flex-direction: column; gap: 20px; }
+.row2 { display: grid; gap: 20px; }
+@media (min-width: 1180px) {
+  .row2 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: stretch; }
 }
-@media (min-width: 1200px) {
-  .wrap { padding-block: calc(20px + env(safe-area-inset-top, 0px)) calc(32px + env(safe-area-inset-bottom, 0px)); }
-  .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "a b c"; align-items: stretch; }
-  /* Level bottoms: the middle card of each column takes up any spare height */
-  .col-a .week, .col-b .score, .col-c .trend { flex: 1 0 auto; }
-  .col-b .score { display: flex; flex-direction: column; }
-  .col-b .score .dial { flex: none; }
-  .col-b .score .buffer { margin-bottom: 20px; }
-  .col-b .score .stats { margin-top: auto; }
-}
+.btn-settings { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 15px 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 800; cursor: pointer; }
+.btn-settings:hover { background: var(--soft); }
+.btn-settings svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; min-width: 0; }
 @media (min-width: 560px) { .card { padding: 24px; } }
@@ -199,14 +180,44 @@ h3 { margin: 0; font-size: 14px; font-weight: 800; }
 .avail { margin: 0; font-size: 14px; font-weight: 600; color: var(--muted); }
 .chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--z-tint); color: var(--z-ink); }
 .chip .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--z); }
-.buffer { display: flex; align-items: center; gap: 18px; margin-top: 20px; padding: 18px 20px; border-radius: 16px; background: var(--z-tint); }
-.buf-num { flex: none; margin: 0; min-width: 52px; text-align: center; font-family: var(--font-display); font-size: 60px; font-weight: 800; line-height: 0.9; color: var(--z-ink); font-variant-numeric: tabular-nums; }
-.buf-text { min-width: 0; }
-.buf-head { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.25; }
-.buf-sub { margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
-.stat-n { margin: 0; font-family: var(--font-display); font-size: 24px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.stat-l { margin: 2px 0 0; font-size: 12px; font-weight: 600; color: var(--muted); }
+/* Headline band */
+.hero { display: grid; gap: 22px 36px; }
+@media (min-width: 760px) { .hero { grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.15fr); align-items: center; } }
+.hero-gauge { display: flex; flex-direction: column; min-width: 0; }
+.hero-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.hero .dial { max-width: 400px; }
+.hero-cta { align-self: center; margin-top: 14px; }
+.hero-next { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.next { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); align-items: center; gap: 18px; padding: 16px 20px; border-radius: 16px; background: var(--soft); }
+.next-main { background: var(--z-tint); }
+.next-num { margin: 0; font-family: var(--font-display); font-size: 44px; font-weight: 800; line-height: 0.95; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.next-main .next-num { font-size: 56px; color: var(--z-ink); }
+.next-fy .next-num { color: var(--blue-ink); }
+.next-pr .next-num { color: var(--z-ink); font-size: 38px; }
+.next-text { min-width: 0; }
+.next-head { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 16px; font-weight: 800; line-height: 1.3; }
+.next-sub { margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.next-tag { font-size: 11px; font-weight: 700; color: var(--muted); padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.chip-sm { padding: 3px 10px 3px 8px; font-size: 12px; }
+.chip-sm .dot { width: 8px; height: 8px; }
+.next-pr .chip { background: var(--surface); }
+.totals { margin: 2px 4px 0; font-size: 13px; font-weight: 600; color: var(--muted); }
+.totals b { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+@media (max-width: 420px) {
+  .next { grid-template-columns: 6rem minmax(0, 1fr); gap: 14px; padding: 14px 16px; }
+  .next-num { font-size: 36px; }
+  .next-main .next-num { font-size: 44px; }
+  .next-pr .next-num { font-size: 28px; }
+}
+
+/* Today and this week */
+.today { display: grid; gap: 20px; }
+.today-pane { min-width: 0; }
+.today-pane.week { border-top: 1px solid var(--line); padding-top: 20px; }
+@media (min-width: 760px) {
+  .today { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+  .today-pane.week { border-top: 0; padding-top: 0; border-left: 1px solid var(--line); padding-left: 28px; }
+}
 
 /* Week */
 .week-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
@@ -242,36 +253,25 @@ div.wk { cursor: default; }
 .wk[data-s="plan-office"] .wk-label { color: var(--blue-ink); }
 .wk[data-s="plan-off"] .wk-mark { border: 1.5px solid var(--muted); }
 .pip.plan { border-color: var(--blue); background: var(--blue-tint); }
-.predict { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: var(--z-tint); }
-.pr-label { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-.pr-num { margin: 4px 0 0; font-family: var(--font-display); font-size: 34px; font-weight: 800; line-height: 1; color: var(--z-ink); font-variant-numeric: tabular-nums; }
-.pr-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-.predict .chip { background: var(--surface); }
-.pr-delta { margin: 0; font-size: 13px; font-weight: 700; color: var(--muted); }
 .pips { display: flex; gap: 6px; }
 .pip { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--tick-minor); }
 .pip.on { background: var(--blue); border-color: var(--blue); }
 .wk-text { margin: 0; font-size: 14px; font-weight: 700; }
 
-/* Rest of the year */
-.fy-main { display: flex; align-items: center; gap: 18px; }
-.fy-num { flex: none; margin: 0; min-width: 72px; text-align: center; font-family: var(--font-display); font-size: 60px; font-weight: 800; line-height: 0.9; letter-spacing: -0.03em; color: var(--blue-ink); font-variant-numeric: tabular-nums; }
-.fy-text { min-width: 0; }
-.fy-head { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.25; }
-.fy-sub { margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
-.fy-week { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 18px; }
-.fy-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.fy-bar { position: relative; width: 100%; height: 14px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); overflow: hidden; }
+/* Rest of the year (inside the headline band) */
+.fy-week { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-top: 10px; max-width: 260px; }
+.fy-cell { display: flex; flex-direction: column; }
+.fy-bar { position: relative; width: 100%; height: 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); overflow: hidden; }
 .fy-fill { position: absolute; top: 0; bottom: 0; left: 0; background: var(--blue); }
-.fy-d { font-size: 11px; font-weight: 700; color: var(--muted); }
-.fy-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
-.fy-leave { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; }
+.fy-d { display: none; }
+.fy-leave { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; }
 .fy-leave label { font-size: 13px; font-weight: 700; }
 .fy-leave input { width: 88px; height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); font-weight: 700; font-variant-numeric: tabular-nums; }
 .fy-leave input:disabled { opacity: 0.5; }
 
 /* Trend */
-.trend-svg { display: block; width: 100%; height: auto; }
+.trend { display: flex; flex-direction: column; }
+.trend-svg { display: block; width: 100%; height: 220px; min-height: 220px; flex: 1 1 auto; }
 .band-blue { fill: var(--blue-tint); }
 .band-yellow { fill: var(--yellow-tint); }
 .band-purple { fill: var(--purple-tint); }
@@ -290,15 +290,17 @@ div.wk { cursor: default; }
 .t-pt-purple { fill: var(--purple); }
 .t-end { fill: var(--ink); font-family: var(--font-body); font-size: 12px; font-weight: 800; }
 
-/* Setup */
-details.setup > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; cursor: pointer; }
-details.setup > summary::-webkit-details-marker { display: none; }
-.sum-text { display: flex; flex-direction: column; min-width: 0; }
-.sum-title { font-size: 16px; font-weight: 800; }
-.sum-sub { font-size: 13px; font-weight: 600; color: var(--muted); }
-.chev { flex: none; width: 22px; height: 22px; color: var(--muted); transition: transform 0.2s; }
-details[open] .chev { transform: rotate(180deg); }
-.needs-setup .setup { border: 2px solid var(--blue); }
+/* Settings drawer */
+dialog.drawer { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(460px, 100vw); max-width: 100vw; height: 100%; max-height: none; padding: 0; border: 0; border-left: 1px solid var(--line); background: var(--surface); color: var(--ink); box-shadow: -24px 0 60px rgba(13, 20, 26, 0.25); }
+dialog.drawer[open] { display: flex; flex-direction: column; }
+dialog.drawer::backdrop { background: rgba(13, 20, 26, 0.45); }
+.drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(16px + env(safe-area-inset-top, 0px)) 20px 14px 24px; border-bottom: 1px solid var(--line); }
+.drawer-head h2 { font-family: var(--font-display); font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+.drawer-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 24px calc(24px + env(safe-area-inset-bottom, 0px)); }
+.drawer-sec { padding: 20px 0; border-bottom: 1px solid var(--line); }
+.drawer-sec:last-child { border-bottom: 0; }
+.drawer-sec h3 { font-size: 15px; margin-bottom: 2px; }
+.needs-setup .drawer-sec.first h3::after { content: " · start here"; color: var(--blue-ink); }
 .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-top: 16px; }
 .field { display: flex; flex-direction: column; }
 .field label { flex: 1 0 auto; display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; line-height: 1.3; }
@@ -325,7 +327,6 @@ details[open] .chev { transform: rotate(180deg); }
 @media (max-width: 380px) {
   .choice { padding: 12px 10px; min-height: 108px; }
   .c-sub { display: none; }
-  .stat-n { font-size: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .needle, .choice, .chev { transition: none; }
@@ -365,19 +366,19 @@ dialog.hist::backdrop { background: rgba(13, 20, 26, 0.5); }
 
 /* Small window: the speedometer is the last thing left */
 @media (max-width: 600px) and (max-height: 540px) {
-  body:not(.needs-setup) .top, body:not(.needs-setup) .foot, body:not(.needs-setup) .col > :not(.score) { display: none; }
+  body:not(.needs-setup) .top, body:not(.needs-setup) .foot, body:not(.needs-setup) .row2, body:not(.needs-setup) .hero-next > :not(#buffer) { display: none; }
   body:not(.needs-setup) .wrap { min-height: 100vh; min-height: 100dvh; justify-content: center; padding-block: 8px; gap: 0; }
-  body:not(.needs-setup) .score { border: 0; background: transparent; padding: 4px; }
-  body:not(.needs-setup) .score .card-head { margin-bottom: 2px; }
+  body:not(.needs-setup) .hero { border: 0; background: transparent; padding: 4px; gap: 10px; }
+  body:not(.needs-setup) .hero-head { margin-bottom: 0; }
   body:not(.needs-setup) .dial { max-width: min(100%, calc((100vh - 190px) * 1.7)); }
   body:not(.needs-setup) .big { font-size: clamp(34px, 12vh, 72px); }
-  body:not(.needs-setup) .score .stats, body:not(.needs-setup) .buf-sub { display: none; }
-  body:not(.needs-setup) .score .buffer { margin-top: 12px; padding: 10px 14px; gap: 12px; }
-  body:not(.needs-setup) .buf-num { font-size: 34px; min-width: 34px; }
-  body:not(.needs-setup) .buf-head { font-size: 15px; }
+  body:not(.needs-setup) .next { grid-template-columns: auto minmax(0, 1fr); gap: 12px; padding: 10px 14px; }
+  body:not(.needs-setup) .next-main .next-num { font-size: 34px; }
+  body:not(.needs-setup) .next-head { font-size: 15px; }
+  body:not(.needs-setup) .next-sub { display: none; }
 }
 @media (max-width: 600px) and (max-height: 400px) {
-  body:not(.needs-setup) .score .buffer, body:not(.needs-setup) .score .card-head { display: none; }
+  body:not(.needs-setup) .hero-next, body:not(.needs-setup) .hero-head { display: none; }
   body:not(.needs-setup) .dial { max-width: min(100%, calc((100vh - 110px) * 1.7)); }
 }
 @media (max-width: 600px) and (max-height: 300px) {
@@ -396,12 +397,72 @@ dialog.hist::backdrop { background: rgba(13, 20, 26, 0.5); }
     <div class="top-actions">
       <button type="button" class="btn-install" id="installBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>Install app</button>
       <p class="sync" id="sync" data-mode="local"><span class="dot" aria-hidden="true"></span><span id="syncText">Saved on this device</span></p>
+      <button type="button" class="btn-settings" id="settingsBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path><circle cx="15" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></svg>Settings</button>
     </div>
   </header>
 
-  <main class="grid">
-    <div class="col col-a">
-      <section class="card checkin" id="checkin" aria-labelledby="ciTitle">
+  <main class="layout">
+    <section class="card hero score" id="score" data-zone="none" aria-labelledby="scoreTitle">
+      <div class="hero-gauge">
+        <div class="hero-head"><h2 id="scoreTitle">Your score</h2><span class="pill">FY to date</span></div>
+        <svg class="dial" id="dial" viewBox="0 0 360 212" role="img" aria-label="Speedometer with no score yet">
+          <defs>
+            <linearGradient id="dialFade" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="330" y2="0">
+              <stop offset="0" style="stop-color: var(--dial-1)"></stop>
+              <stop offset="0.2" style="stop-color: var(--dial-2)"></stop>
+              <stop offset="0.5" style="stop-color: var(--dial-3)"></stop>
+              <stop offset="0.8" style="stop-color: var(--dial-4)"></stop>
+              <stop offset="1" style="stop-color: var(--dial-5)"></stop>
+            </linearGradient>
+          </defs>
+          <path class="dial-arc" d="M 30 184 A 150 150 0 0 1 330 184"></path>
+          <path class="tk-minor" id="tkMinor" d="M0 0"></path>
+          <path class="tk-major" id="tkMajor" d="M0 0"></path>
+          <path class="tk-cut" id="tkCut" d="M0 0"></path>
+          <text class="dl" x="32.8" y="77" text-anchor="middle" dominant-baseline="central">20</text>
+          <text class="dl dl-cut" x="123.8" y="10.9" text-anchor="middle" dominant-baseline="central">40%</text>
+          <text class="dl dl-cut" x="236.2" y="10.9" text-anchor="middle" dominant-baseline="central">60%</text>
+          <text class="dl" x="327.2" y="77" text-anchor="middle" dominant-baseline="central">80</text>
+          <text class="dl" x="30" y="206" text-anchor="middle">0</text>
+          <text class="dl" x="330" y="206" text-anchor="middle">100</text>
+          <polygon class="needle" id="needle" points="54,184 180,178 200,184 180,190"></polygon>
+          <circle class="pivot" cx="180" cy="184" r="12"></circle>
+          <circle class="pivot-in" cx="180" cy="184" r="4"></circle>
+        </svg>
+        <div class="readout">
+          <p class="big"><span id="pctNum">—</span><span class="pct-sign">%</span></p>
+          <p class="avail" id="availLine">Loading your figures…</p>
+          <span class="chip" id="zoneChip" hidden><span class="dot" aria-hidden="true"></span><span id="zoneLabel"></span></span>
+        </div>
+        <button type="button" class="btn-primary hero-cta" id="setupCta" hidden>Add your starting figures</button>
+      </div>
+      <div class="hero-next">
+        <div class="next next-main" id="buffer" hidden>
+          <p class="next-num" id="bufNum"></p>
+          <div class="next-text"><p class="next-head" id="bufHead"></p><p class="next-sub" id="bufSub"></p></div>
+        </div>
+        <div class="next next-fy">
+          <p class="next-num" id="fyNum">—</p>
+          <div class="next-text">
+            <p class="next-head"><span id="fyHead">office days a week</span><span class="next-tag" id="fyEnd">Ends 30 Apr</span></p>
+            <p class="next-sub" id="fySub"></p>
+            <div class="fy-week" id="fyWeek" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="next next-pr" id="predict" data-zone="none" aria-live="polite" hidden>
+          <p class="next-num" id="prNum">—</p>
+          <div class="next-text">
+            <p class="next-head">predicted by Friday <span class="chip chip-sm"><span class="dot" aria-hidden="true"></span><span id="prZone"></span></span></p>
+            <p class="next-sub"><span id="prDelta"></span>, based on your plan for this week.</p>
+          </div>
+        </div>
+        <p class="totals"><b id="sOffice">—</b> office · <b id="sHome">—</b> home · <b id="sAbs">—</b> absence · <b id="sAvail">—</b> available days</p>
+      </div>
+    </section>
+
+    <div class="row2">
+      <section class="card today" aria-labelledby="ciTitle">
+        <div class="today-pane" id="checkin">
         <p class="eyebrow" id="ciEyebrow">Check in</p>
         <h2 class="ci-title" id="ciTitle">Loading your check-ins…</h2>
         <div class="day-nav">
@@ -439,129 +500,20 @@ dialog.hist::backdrop { background: rgba(13, 20, 26, 0.5); }
           <p class="ci-status" id="ciStatus" aria-live="polite"></p>
           <button type="button" class="link-btn" id="clearDay" hidden>Clear this day</button>
         </div>
-      </section>
-
-      <section class="card week" aria-labelledby="wkTitle">
+        </div>
+        <div class="today-pane week">
         <div class="card-head"><h2 id="wkTitle">This week</h2><p class="small" id="wkRange"></p></div>
         <div class="week-strip" id="weekStrip"></div>
         <div class="wk-off" id="wkOff" hidden><span class="wk-off-label">Day off booked?</span><span class="wk-off-chips" id="wkOffChips"></span></div>
         <div class="wk-progress"><div class="pips" id="pips" aria-hidden="true"></div><p class="wk-text" id="wkText"></p></div>
-        <div class="predict" id="predict" data-zone="none" aria-live="polite" hidden>
-          <div><p class="pr-label">Predicted by Friday</p><p class="pr-num" id="prNum">—</p></div>
-          <div class="pr-side"><span class="chip"><span class="dot" aria-hidden="true"></span><span id="prZone"></span></span><p class="pr-delta" id="prDelta"></p></div>
-        </div>
         <p class="hint" id="wkHint" hidden></p>
-      </section>
-
-      <details class="card setup" id="setup">
-        <summary>
-          <span class="sum-text"><span class="sum-title">Your starting figures</span><span class="sum-sub" id="setupSub">Three numbers from your attendance dashboard and you’re set</span></span>
-          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
-        </summary>
-        <p class="hint">Copy these from the FY to date column of your office attendance dashboard. Check-ins count from the day after the date below.</p>
-        <form id="baselineForm" novalidate>
-          <div class="form-grid">
-            <div class="field"><label for="fAbs">Absence days</label><input id="fAbs" type="number" inputmode="numeric" min="0" step="1"></div>
-            <div class="field"><label for="fAvail">Available working days in period</label><input id="fAvail" type="number" inputmode="numeric" min="1" step="1"></div>
-            <div class="field"><label for="fOffice">Days in the office</label><input id="fOffice" type="number" inputmode="numeric" min="0" step="1"></div>
-            <div class="field"><label for="fAsOf">Figures run up to (usually yesterday)</label><input id="fAsOf" type="date"></div>
-          </div>
-          <p class="check" id="fCheck" aria-live="polite"></p>
-          <div class="form-foot"><button type="submit" class="btn-primary">Save figures</button><p class="form-msg" id="formMsg" aria-live="polite"></p></div>
-        </form>
-
-      </details>
-
-    </div>
-
-    <div class="col col-b">
-      <section class="card score" id="score" data-zone="none" aria-labelledby="scoreTitle">
-        <div class="card-head"><h2 id="scoreTitle">Your score</h2><span class="pill">FY to date</span></div>
-        <svg class="dial" id="dial" viewBox="0 0 360 212" role="img" aria-label="Speedometer with no score yet">
-          <defs>
-            <linearGradient id="dialFade" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="330" y2="0">
-              <stop offset="0" style="stop-color: var(--dial-1)"></stop>
-              <stop offset="0.2" style="stop-color: var(--dial-2)"></stop>
-              <stop offset="0.5" style="stop-color: var(--dial-3)"></stop>
-              <stop offset="0.8" style="stop-color: var(--dial-4)"></stop>
-              <stop offset="1" style="stop-color: var(--dial-5)"></stop>
-            </linearGradient>
-          </defs>
-          <path class="dial-arc" d="M 30 184 A 150 150 0 0 1 330 184"></path>
-          <path class="tk-minor" id="tkMinor" d="M0 0"></path>
-          <path class="tk-major" id="tkMajor" d="M0 0"></path>
-          <path class="tk-cut" id="tkCut" d="M0 0"></path>
-          <text class="dl" x="32.8" y="77" text-anchor="middle" dominant-baseline="central">20</text>
-          <text class="dl dl-cut" x="123.8" y="10.9" text-anchor="middle" dominant-baseline="central">40%</text>
-          <text class="dl dl-cut" x="236.2" y="10.9" text-anchor="middle" dominant-baseline="central">60%</text>
-          <text class="dl" x="327.2" y="77" text-anchor="middle" dominant-baseline="central">80</text>
-          <text class="dl" x="30" y="206" text-anchor="middle">0</text>
-          <text class="dl" x="330" y="206" text-anchor="middle">100</text>
-          <polygon class="needle" id="needle" points="54,184 180,178 200,184 180,190"></polygon>
-          <circle class="pivot" cx="180" cy="184" r="12"></circle>
-          <circle class="pivot-in" cx="180" cy="184" r="4"></circle>
-        </svg>
-        <div class="readout">
-          <p class="big"><span id="pctNum">—</span><span class="pct-sign">%</span></p>
-          <p class="avail" id="availLine">Loading your figures…</p>
-          <span class="chip" id="zoneChip" hidden><span class="dot" aria-hidden="true"></span><span id="zoneLabel"></span></span>
         </div>
-        <div class="buffer" id="buffer" hidden>
-          <p class="buf-num" id="bufNum"></p>
-          <div class="buf-text"><p class="buf-head" id="bufHead"></p><p class="buf-sub" id="bufSub"></p></div>
-        </div>
-        <div class="stats">
-          <div><p class="stat-n" id="sOffice">—</p><p class="stat-l">Office</p></div>
-          <div><p class="stat-n" id="sHome">—</p><p class="stat-l">Home</p></div>
-          <div><p class="stat-n" id="sAbs">—</p><p class="stat-l">Absence</p></div>
-          <div><p class="stat-n" id="sAvail">—</p><p class="stat-l">Available</p></div>
-        </div>
-      </section>
-
-    </div>
-
-    <div class="col col-c">
-      <section class="card fy" aria-labelledby="fyTitle">
-        <div class="card-head"><h2 id="fyTitle">Rest of the year</h2><span class="pill" id="fyEnd">Ends 30 Apr</span></div>
-        <div class="fy-main">
-          <p class="fy-num" id="fyNum">—</p>
-          <div class="fy-text"><p class="fy-head" id="fyHead">office days a week</p><p class="fy-sub" id="fySub"></p></div>
-        </div>
-        <div class="fy-week" id="fyWeek" aria-hidden="true"></div>
-        <div class="fy-stats">
-          <div><p class="stat-n" id="fyLeft">—</p><p class="stat-l">Working days left</p></div>
-          <div><p class="stat-n" id="fyNeed">—</p><p class="stat-l">Office days needed</p></div>
-          <div><p class="stat-n" id="fySpare">—</p><p class="stat-l">Home days to play with</p></div>
-        </div>
-        <div class="fy-leave">
-          <label for="fPlanned" id="fPlannedLabel">Days off still to take before 30 April</label>
-          <input id="fPlanned" type="number" inputmode="numeric" min="0" step="1" value="0">
-        </div>
-        <p class="hint">Annual leave you’ve booked or plan to take. Lower it as you use it.</p>
       </section>
 
       <section class="card trend" aria-labelledby="trendTitle">
         <div class="card-head"><h2 id="trendTitle">How you got here</h2><p class="small" id="trendSub"></p></div>
         <svg class="trend-svg" id="trendSvg" viewBox="0 0 520 220" role="img" aria-label="Running attendance since your starting figures"></svg>
-        <div class="trend-foot"><p class="hint" id="trendNote"></p><button type="button" class="btn-ghost btn-sm" id="histOpen" hidden>Fill in earlier days</button></div>
-      </section>
-
-      <section class="card data" aria-labelledby="dataTitle">
-        <div class="card-head"><h2 id="dataTitle">Your data</h2><p class="small">Saved on this device only</p></div>
-        <div class="btn-row">
-          <button type="button" class="btn-ghost" id="exportBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>Download backup</button>
-          <input type="file" id="importFile" accept=".json,application/json" class="sr-only">
-          <label class="btn-ghost" for="importFile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4"></path><path d="M7 9l5-5 5 5"></path><path d="M5 20h14"></path></svg>Restore from backup</label>
-        </div>
-        <p class="form-msg" id="backupMsg" aria-live="polite"></p>
-        <p class="hint">Download a backup now and then, or use one to move to another device or browser. Restoring replaces what’s saved here.</p>
-        <div class="reset" id="resetSection">
-          <button type="button" class="link-btn" id="resetBtn">Clear all logged days</button>
-          <div class="confirm" id="resetConfirm" hidden>
-            <p id="resetText">Clear every logged day? Your starting figures stay.</p>
-            <div class="btn-row"><button type="button" class="btn-danger" id="resetYes">Clear them</button><button type="button" class="btn-ghost" id="resetNo">Keep them</button></div>
-          </div>
-        </div>
+        <div class="trend-foot"><p class="hint" id="trendNote"></p><button type="button" class="link-btn" id="histOpen2" hidden>Fill in earlier days</button></div>
       </section>
     </div>
   </main>
@@ -582,6 +534,61 @@ dialog.hist::backdrop { background: rgba(13, 20, 26, 0.5); }
   <div class="hist-foot">
     <button type="button" class="btn-ghost" id="histMore">Show 4 earlier weeks</button>
     <button type="button" class="btn-primary" id="histDone">Done</button>
+  </div>
+</dialog>
+
+<dialog class="drawer" id="settings" aria-labelledby="settingsTitle">
+  <div class="drawer-head">
+    <h2 id="settingsTitle">Settings</h2>
+    <button type="button" class="icon-btn" id="settingsClose" aria-label="Close settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+  </div>
+  <div class="drawer-body">
+    <section class="drawer-sec first" aria-labelledby="setFigures">
+      <h3 id="setFigures">Your starting figures</h3>
+      <p class="small" id="setupSub">Three numbers from your attendance dashboard and you’re set</p>
+      <p class="hint">Copy these from the FY to date column of your office attendance dashboard. Check-ins count from the day after the date below.</p>
+      <form id="baselineForm" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="fAbs">Absence days</label><input id="fAbs" type="number" inputmode="numeric" min="0" step="1"></div>
+            <div class="field"><label for="fAvail">Available working days in period</label><input id="fAvail" type="number" inputmode="numeric" min="1" step="1"></div>
+            <div class="field"><label for="fOffice">Days in the office</label><input id="fOffice" type="number" inputmode="numeric" min="0" step="1"></div>
+            <div class="field"><label for="fAsOf">Figures run up to (usually yesterday)</label><input id="fAsOf" type="date"></div>
+          </div>
+          <p class="check" id="fCheck" aria-live="polite"></p>
+          <div class="form-foot"><button type="submit" class="btn-primary">Save figures</button><p class="form-msg" id="formMsg" aria-live="polite"></p></div>
+        </form>
+    </section>
+    <section class="drawer-sec" aria-labelledby="setLeave">
+      <h3 id="setLeave">Days off still to take</h3>
+      <div class="fy-leave">
+        <label for="fPlanned" id="fPlannedLabel">Days off still to take before 30 April</label>
+        <input id="fPlanned" type="number" inputmode="numeric" min="0" step="1" value="0">
+      </div>
+      <p class="hint">Annual leave you’ve booked or plan to take. It feeds the office days you need each week. Lower it as you use it.</p>
+    </section>
+    <section class="drawer-sec" aria-labelledby="setEarlier">
+      <h3 id="setEarlier">Earlier days</h3>
+      <p class="hint">Fill in days before your starting figures to extend the chart. Your score doesn’t change.</p>
+      <div class="btn-row"><button type="button" class="btn-ghost" id="histOpen">Fill in earlier days</button></div>
+    </section>
+    <section class="drawer-sec" aria-labelledby="dataTitle">
+      <h3 id="dataTitle">Your data</h3>
+      <p class="small">Saved on this device only</p>
+        <div class="btn-row">
+          <button type="button" class="btn-ghost" id="exportBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>Download backup</button>
+          <input type="file" id="importFile" accept=".json,application/json" class="sr-only">
+          <label class="btn-ghost" for="importFile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4"></path><path d="M7 9l5-5 5 5"></path><path d="M5 20h14"></path></svg>Restore from backup</label>
+        </div>
+        <p class="form-msg" id="backupMsg" aria-live="polite"></p>
+        <p class="hint">Download a backup now and then, or use one to move to another device or browser. Restoring replaces what’s saved here.</p>
+        <div class="reset" id="resetSection">
+          <button type="button" class="link-btn" id="resetBtn">Clear all logged days</button>
+          <div class="confirm" id="resetConfirm" hidden>
+            <p id="resetText">Clear every logged day? Your starting figures stay.</p>
+            <div class="btn-row"><button type="button" class="btn-danger" id="resetYes">Clear them</button><button type="button" class="btn-ghost" id="resetNo">Keep them</button></div>
+          </div>
+        </div>
+    </section>
   </div>
 </dialog>
 
@@ -1001,7 +1008,7 @@ dialog.hist::backdrop { background: rgba(13, 20, 26, 0.5); }
     $("pips").innerHTML = b ? pips.join("") : "";
     $("wkText").textContent = !b ? "Add your starting figures first"
       : plannedOffice
-        ? office + " logged + " + plannedOffice + " planned: " + total + " of " + target + " office " + plural(target, "day", "days")
+        ? office + " logged + " + plannedOffice + " planned (target " + target + ")"
         : office + " of " + target + " office " + plural(target, "day", "days");
 
     var pr = $("predict");
@@ -1019,7 +1026,7 @@ dialog.hist::backdrop { background: rgba(13, 20, 26, 0.5); }
     }
 
     var hints = [];
-    if (b && futureDays) hints.push("Pick office or home for the days ahead to see where you’ll finish the week.");
+    if (b && futureDays) hints.push("Pick office or home for the days ahead. Your Friday forecast updates with it.");
     if (included) hints.push("Days up to " + shortDate(b.asOf) + " are already included in your starting figures.");
     $("wkHint").hidden = !hints.length;
     $("wkHint").textContent = hints.join(" ");
@@ -1030,16 +1037,19 @@ dialog.hist::backdrop { background: rgba(13, 20, 26, 0.5); }
   function renderTrend() {
     var svg = $("trendSvg"), pts = series(), b = state.baseline;
     svg.toggleAttribute("hidden", !pts.length);
-    $("histOpen").hidden = !b;
+    $("histOpen2").hidden = !b;
+    $("histOpen").disabled = !b;
     if (!pts.length) {
       svg.innerHTML = "";
       $("trendSub").textContent = "";
       $("trendNote").textContent = state.ready ? "Your trend starts once your starting figures are in." : "";
       return;
     }
-    var W = Math.max(300, Math.min(640, Math.round(svg.getBoundingClientRect().width || 520)));
-    svg.setAttribute("viewBox", "0 0 " + W + " 220");
-    var x0 = 44, x1 = W - 14, y0 = 14, y1 = 190, n = pts.length;
+    var box = svg.getBoundingClientRect();
+    var W = Math.max(300, Math.min(1600, Math.round(box.width || 520)));
+    var H = Math.max(200, Math.min(560, Math.round(box.height || 220)));
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var x0 = 44, x1 = W - 14, y0 = 14, y1 = H - 30, n = pts.length;
     var vals = pts.map(function (p) { return p.v; });
     var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
     var lo = Math.max(0, Math.min(35, Math.floor(mn) - 3));
@@ -1076,8 +1086,8 @@ dialog.hist::backdrop { background: rgba(13, 20, 26, 0.5); }
     var lx = X(n - 1), ly = Y(last.v);
     var labelY = ly - 12 < y0 + 10 ? ly + 22 : ly - 12;
     h.push('<text class="t-end" x="' + f1(n === 1 ? lx + 10 : lx - 8) + '" y="' + f1(labelY) + '" text-anchor="' + (n === 1 ? "start" : "end") + '">' + (Math.round(last.v * 10) / 10).toFixed(1) + '%</text>');
-    h.push('<text class="ax" x="' + x0 + '" y="212">' + (pts[0].start ? "Start · " : "") + shortDate(pts[0].k) + '</text>');
-    if (n > 1) h.push('<text class="ax" x="' + x1 + '" y="212" text-anchor="end">' + (last.k === todayKey() ? "Today" : shortDate(last.k)) + '</text>');
+    h.push('<text class="ax" x="' + x0 + '" y="' + (H - 8) + '">' + (pts[0].start ? "Start · " : "") + shortDate(pts[0].k) + '</text>');
+    if (n > 1) h.push('<text class="ax" x="' + x1 + '" y="' + (H - 8) + '" text-anchor="end">' + (last.k === todayKey() ? "Today" : shortDate(last.k)) + '</text>');
     svg.innerHTML = h.join("");
     svg.setAttribute("aria-label", "Running attendance from " + f1(pts[0].v) + "% on " + shortDate(pts[0].k) + " to " + f1(last.v) + "% now.");
 
@@ -1094,7 +1104,7 @@ dialog.hist::backdrop { background: rgba(13, 20, 26, 0.5); }
     var b = state.baseline, end = fyEndKey();
     var endLabel = shortDate(end) + " " + end.slice(0, 4);
     $("fyEnd").textContent = "Ends " + endLabel;
-    $("fPlannedLabel").textContent = "Days off still to take before " + longDate(end).replace(/^\w+ /, "");
+    $("fPlannedLabel").textContent = "Days before " + longDate(end).replace(/^\w+ /, "");
     var planned = $("fPlanned");
     planned.disabled = !b;
     if (document.activeElement !== planned) planned.value = String(state.planned);
@@ -1133,9 +1143,6 @@ dialog.hist::backdrop { background: rgba(13, 20, 26, 0.5); }
     $("fyNum").textContent = num;
     $("fyHead").textContent = head;
     $("fySub").textContent = sub;
-    $("fyLeft").textContent = left;
-    $("fyNeed").textContent = needTxt;
-    $("fySpare").textContent = spare;
     var cells = [];
     for (var i = 0; i < 5; i++) {
       var w = Math.max(0, Math.min(1, fill - i)) * 100;
@@ -1152,11 +1159,12 @@ dialog.hist::backdrop { background: rgba(13, 20, 26, 0.5); }
   }
 
   function renderSetup() {
-    var b = state.baseline, det = $("setup");
+    var b = state.baseline;
     $("setupSub").textContent = b
       ? b.office + " office · " + b.available + " available · " + b.absence + " absence · to " + shortDate(b.asOf)
       : "Three numbers from your attendance dashboard and you’re set";
-    if (state.ready && !b && !det.open) det.open = true;
+    $("setupCta").hidden = !(state.ready && !b);
+    if (state.ready && !b && !settingsAutoOpened) { settingsAutoOpened = true; openSettings(); }
     if (!state.formDirty) {
       $("fOffice").value = b ? String(b.office) : "";
       $("fAvail").value = b ? String(b.available) : "";
@@ -1290,10 +1298,25 @@ dialog.hist::backdrop { background: rgba(13, 20, 26, 0.5); }
     var ok = writeStore();
     msg.classList.toggle("err", !ok);
     msg.textContent = ok ? "Saved. Your score now starts from these figures." : "This browser isn’t letting the tracker save.";
-    if (first && ok) $("setup").open = false;
+    if (first && ok) closeSettings();
     render();
   });
-  $("setup").addEventListener("toggle", function () { if (!this.open) state.formDirty = false; });
+  // ---- Settings drawer ----
+  var settingsAutoOpened = false;
+  function openSettings() {
+    var dlg = $("settings");
+    if (dlg.open) return;
+    try { dlg.showModal(); } catch (e) { dlg.setAttribute("open", ""); }
+  }
+  function closeSettings() {
+    var dlg = $("settings");
+    if (dlg.close) dlg.close(); else dlg.removeAttribute("open");
+  }
+  $("settingsBtn").addEventListener("click", openSettings);
+  $("setupCta").addEventListener("click", openSettings);
+  $("settingsClose").addEventListener("click", closeSettings);
+  $("settings").addEventListener("click", function (e) { if (e.target === this) closeSettings(); });
+  $("settings").addEventListener("close", function () { state.formDirty = false; renderSetup(); $("settingsBtn").focus(); });
   $("fPlanned").addEventListener("input", function () {
     state.planned = toInt(this.value.trim()) || 0;
     writeStore();
@@ -1434,18 +1457,22 @@ dialog.hist::backdrop { background: rgba(13, 20, 26, 0.5); }
     delete state.history[k];
     if (state.baseline && k <= state.baseline.asOf) delete state.days[k];
   }
+  var histOpener = null;
   function closeHist() {
     var dlg = $("hist");
     if (dlg.close) dlg.close(); else dlg.removeAttribute("open");
-    $("histOpen").focus();
+    if (histOpener) histOpener.focus();
   }
-  $("histOpen").addEventListener("click", function () {
+  function openHist(e) {
     if (!state.baseline) return;
+    histOpener = e && e.currentTarget;
     histWeeks = 4;
     var dlg = $("hist");
-    try { dlg.showModal(); } catch (e) { dlg.setAttribute("open", ""); }
+    try { dlg.showModal(); } catch (err) { dlg.setAttribute("open", ""); }
     renderHist();
-  });
+  }
+  $("histOpen").addEventListener("click", openHist);
+  $("histOpen2").addEventListener("click", openHist);
   $("histClose").addEventListener("click", closeHist);
   $("histDone").addEventListener("click", closeHist);
   $("hist").addEventListener("click", function (e) { if (e.target === this) closeHist(); });
